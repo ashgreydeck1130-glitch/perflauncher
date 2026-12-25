@@ -4,7 +4,7 @@ PerfLauncher is a launcher for Minecraft Bedrock Edition on Android, with a Wind
 
 This repository holds the **downloads only**. It does not hold the app source code.
 
-All files are attached to the [latest release](../../releases/latest) as release assets. Website: https://perflauncher-download-dzj1ry.freebuff.site
+All files are attached to the [latest release](../../releases/latest) as release assets.
 
 ## Android app
 
@@ -73,7 +73,7 @@ The apps rewrite the wings texture and animation for the color and motion you ch
 
 ## What was checked, and limits
 
-- The APK, the .exe and the packs were checked as files: valid JSON and zip files, decoded textures, APK signature, alignment and badging, embedded files and text in both apps, and download size and SHA-256 on the website.
+- The APK, the .exe and the packs were checked as files: valid JSON and zip files, decoded textures, APK signature, alignment and badging, embedded files and text in both apps, and sizes and SHA-256 of the release downloads.
 - They were **not run in Minecraft** here. The wings pack was **not loaded in Minecraft**, so whether the game accepts the extra player render controller and how the wings, colors and flap motion look is unverified. If a game update changes `player.entity.json` and the wings stop showing, switch Wings off on the Perf page to remove the pack.
 - The Wings card, the badge chip and the new buttons were not viewed on a phone or on Windows.
 - No FPS gain is claimed. Measure FPS on your own device, with the same world and view.
