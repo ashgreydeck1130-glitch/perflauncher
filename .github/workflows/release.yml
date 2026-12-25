@@ -1,0 +1,25 @@
+name: Upload release assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify files from the preview site
+        run: |
+          set -euo pipefail
+          curl -fsSL -o PerfLauncher-1.3.0-arm64.apk https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncher-1.3.0-arm64.apk
+          echo "fce3679af2fb606ba8a2109ddfc234e0a783dd37c8cceaf5008655c57853d477  PerfLauncher-1.3.0-arm64.apk" | sha256sum -c -
+          curl -fsSL -o PerfLauncherPC-1.9.0-win-x64.exe https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncherPC-1.9.0-win-x64.exe
+          echo "3dff7ede638f7e138d6da0fd6d87872daf2c7a4d5e73d3fd8896d42bd61d04e1  PerfLauncherPC-1.9.0-win-x64.exe" | sha256sum -c -
+      - name: Upload to release v1.3.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.3.0 PerfLauncher-1.3.0-arm64.apk PerfLauncherPC-1.9.0-win-x64.exe --clobber --repo ${{ github.repository }}
