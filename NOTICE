@@ -1,0 +1,98 @@
+PerfLauncher (Android) — NOTICE and changes
+===========================================
+
+PerfLauncher is a modified fork of LeviLauncher-Android ("LeviLaunchroid")
+  https://github.com/LiteLDev/LeviLauncher-Android
+  Copyright LeviMC and the LeviLauncher contributors
+  License: Apache License 2.0 (see launcher/LICENSE)
+
+This product includes software developed by the LeviLauncher project and
+uses, without source changes to those components, the prebuilt libraries
+libgxcore.so, libinbuiltmods.so and libPlayFabMultiplayer.so shipped by the
+upstream repository, plus the upstream Preloader runtime, libHttpClient and
+worldtools sources, all under the upstream Apache-2.0 terms.
+
+Changes made in this fork (2026-12-25):
+  * Removed Firebase Analytics, Crashlytics and Cloud Messaging (dependencies,
+    services, manifest entries and code paths). Crash capture stays local.
+  * Removed Discord Rich Presence (SDK dependency and integration).
+  * Removed remote news push subscription and the news badge refresh.
+  * Removed the in-app GitHub updater start-up check and manual update fetch.
+  * Removed the remote Preloader signature-rule refresh at start-up.
+  * Removed the embedded CurseForge API key and hid the CurseForge and
+    package-catalog rows on the home screen. The Play download tab was
+    replaced by the Performance page.
+  * New app label "PerfLauncher" and a new self-signed PerfLauncher signing key.
+    The package id stays org.levimc.launcher because the prebuilt libgxcore.so
+    refuses to load in any other package.
+  * Added the performance layer: FPS resource pack, automatic pack install
+    into the isolated version data, Performance page, Launch log page, local
+    performance settings and the version table for native tweaks.
+  * Performance packs update (Android 1.1.6, Windows PC 1.4.0): two more
+    bundled resource packs, "No-animation" (empty block texture flipbook
+    list) and "No-particles" (empty particle emitters and transparent particle
+    textures), each with a switch on the Perf page of both apps. Particle
+    identifiers, materials and texture sizes for the No-particles pack come
+    from Mojang's public bedrock-samples repository; the packs themselves are
+    CC0-1.0. Enabled PerfLauncher packs are written at the top of
+    global_resource_packs.json in the order No-animation, No-particles, FPS.
+  * Performance packs update 2 (Android 1.1.7, Windows PC 1.5.0): two more
+    bundled resource packs that do not touch animations, "No-plants" (66
+    non-animated plant block textures made transparent, as .png and .tga;
+    flipbook-animated textures and item-icon textures excluded) and
+    "No-weather" (transparent rain/snow texture), each with a switch on the
+    Perf page of both apps. Texture names come from Mojang's public
+    bedrock-samples repository; the packs are CC0-1.0. Enabled packs are
+    written at the top of global_resource_packs.json in the order
+    No-animation, No-particles, FPS, No-plants, No-weather.
+  * Performance packs update 3, quick set and cosmetics (Android 1.1.8,
+    Windows PC 1.6.0): one more bundled resource pack, "No-glint" (the
+    enchanted item and enchanted armor glint textures, 128x128, made fully
+    transparent; no flipbook file), with a switch on the Perf page of both
+    apps. Texture names come from Mojang's public bedrock-samples repository;
+    the pack is CC0-1.0. Enabled packs are written at the top of
+    global_resource_packs.json in the order No-animation, No-particles, FPS,
+    No-plants, No-weather, No-glint. Added "All packs ON" and "All packs OFF"
+    quick-set buttons. Added launcher-only cosmetic badges (Emerald, Diamond,
+    Gold, Redstone, Amethyst) shown on the Home screen or Home card; badges
+    do not change Minecraft.
+  * Wings cosmetic and fixes (Android 1.1.9, Windows PC 1.7.0): added the
+    bundled Wings cosmetic resource pack (UUID
+    d4f2a6b1-8c3e-4f5a-9b7d-1e2c3a4b5d6f, folder bedrock_cosmetic_wings). It
+    adds 3D wings to the player in third person through an extra client
+    render controller (controller.render.perf_wings, geometry.perf_wings,
+    own texture) and the animation animation.perf_wings.flap; the vanilla
+    player renderers, model, skin, cape, armor and held items are kept.
+    Wing color (Classic, Emerald, Diamond, Gold, Redstone, Amethyst) and
+    wing motion (Off, Slow, Normal, Fast; a looped back-and-forth flap) are
+    chosen in both apps; the app writes the chosen animation and texture
+    into the pack at launch and adds it after the six performance packs in
+    global_resource_packs.json. The pack is client-side only and changes no
+    gameplay. Its entity/player.entity.json is based on
+    resource_pack/entity/player.entity.json from Mojang's public
+    bedrock-samples repository (client entity base for the override); the
+    wing model, textures, animation and render controller are new and the
+    pack is CC0-1.0. Renamed the badge card to "Profile badge (launcher
+    look)". Android: the Home badge chip moved to the home tip row so it is
+    not clipped by the version and launch buttons. Windows PC companion
+    app versions 1.2.0 to 1.7.0.
+  * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.7.0): local
+    setup console, Licence Agreement window, six performance pack switches,
+    quick-set buttons, launcher cosmetic badges, the Wings cosmetic pack
+    with color and motion settings, Java-to-Bedrock pack Switcher and a
+    launch check for installed Bedrock Edition apps. No telemetry and no
+    network calls.
+  * New mod package file type ".perf" (Android 1.1.5): a .perf file is a zip
+    with the mods/<name>/ folder (manifest.json at its root), the same layout
+    as a .mcmod, which is still accepted. Opening a .perf file from a file
+    manager sends it to the launcher's mod importer; the Add mod button also
+    accepts it.
+  * Packaging: native debug symbols are stripped from the release APK; the
+    bundled Misans font is subsetted to Basic Latin, Latin-1, punctuation,
+    arrows and symbols (full font kept in font-src/misans-original.ttf);
+    classes*.dex are deflated and the APK is re-aligned and re-signed
+    (tools/optimize_apk.py). The app still credits the Misans font.
+
+No code from ModdedBE (LGPL) was used. No PC-version servers or assets are
+bundled. Minecraft is not included: the user imports their own copy.
+PerfLauncher is not affiliated with Mojang Studios or Microsoft.
