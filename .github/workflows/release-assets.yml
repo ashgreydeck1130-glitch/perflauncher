@@ -1,0 +1,39 @@
+name: Attach v1.1.9 release assets
+
+on:
+  push:
+    paths:
+      - .github/workflows/release-assets.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the release files from the website
+        run: |
+          set -euo pipefail
+          mkdir -p upload
+          base="https://perflauncher-download-dzj1ry.freebuff.site/downloads"
+          for f in PerfLauncher-1.1.9-arm64.apk PerfLauncherPC-1.7.0-win-x64.exe bedrock-cosmetic-wings.mcpack bedrock-perf-fps.mcpack bedrock-perf-noanim.mcpack bedrock-perf-noparticles.mcpack bedrock-perf-noplants.mcpack bedrock-perf-noweather.mcpack bedrock-perf-noglint.mcpack; do
+            curl -fsSL -A "Mozilla/5.0" -o "upload/$f" "$base/$f"
+          done
+          cd upload
+          sha256sum -c <<'EOF'
+          7e5b87b8a98610a8d9a39d6135484a92eb74f9d2202f2209553125cb70c160fd  PerfLauncher-1.1.9-arm64.apk
+          1ae4c791b25f557b5642fe93af498c13548ccf327a58fc2339eeb0384c7cc77a  PerfLauncherPC-1.7.0-win-x64.exe
+          bf20aa4c47c6427d2e3fd73fb529b81aca88d977fd5bfa6c8c037242ff142838  bedrock-cosmetic-wings.mcpack
+          2634510ecd13a75cb4a31d378364c7988b72d2aaa078e42568f788036f8cbdcb  bedrock-perf-fps.mcpack
+          bf3d4521d833e18dfd3bf544547e8b751b5e04c24b8ce5ff58451b4b9bc9fece  bedrock-perf-noanim.mcpack
+          a7dca5969d78d21f1e61a7cf3815edb748059b7704b80e441744805d37ca906c  bedrock-perf-noparticles.mcpack
+          eb16eccf097ff730990e51dbdbce94ec0681bf6e8b94e78c8bc84c877c888850  bedrock-perf-noplants.mcpack
+          c3d8bd00ab3ae572014311662b57c5efeff04aea99b35f5ca7b762ad44d69d7b  bedrock-perf-noweather.mcpack
+          5e4fbd209a9d0ca633a6e53da7fb6698c06a64e6ccb8977912bb367f1731eca1  bedrock-perf-noglint.mcpack
+          EOF
+      - name: Upload the files to release v1.1.9
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.1.9 upload/* --repo "$GITHUB_REPOSITORY" --clobber
