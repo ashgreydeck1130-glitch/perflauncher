@@ -1,0 +1,26 @@
+name: upload-release-assets
+on:
+  push:
+    paths:
+      - '.github/workflows/release-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download from preview and verify
+        run: |
+          set -euo pipefail
+          mkdir -p upload
+          curl -fsSL -o upload/PerfLauncher-1.2.2-arm64.apk "https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncher-1.2.2-arm64.apk?b=122"
+          curl -fsSL -o upload/PerfLauncherPC-1.8.2-win-x64.exe "https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncherPC-1.8.2-win-x64.exe?b=122"
+          printf '%s  %s\n' 6cb6979259cdc01f17771e74118701029c1f316dc636b716a630ef1266342a16 PerfLauncher-1.2.2-arm64.apk 6302e7818e2fc9fd64302a83d74b48afca2ea42ea7b0038455d5a42e49e873eb PerfLauncherPC-1.8.2-win-x64.exe > checksums.txt
+          (cd upload && sha256sum -c ../checksums.txt)
+      - name: Upload to release v1.2.2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.2.2 upload/PerfLauncher-1.2.2-arm64.apk upload/PerfLauncherPC-1.8.2-win-x64.exe --clobber --repo ashgreydeck1130-glitch/perflauncher
