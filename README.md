@@ -2,6 +2,8 @@
 
 PerfLauncher is a launcher for Minecraft Bedrock Edition on Android, with a Windows PC companion app. It adds six performance resource packs, a Java-to-Bedrock pack switcher, launcher profile badges and a client-side wings cosmetic.
 
+The six performance packs and the Wings cosmetic pack are built into both apps. They are installed by the apps; you do not need to install them by hand.
+
 This repository holds the **downloads only**. It does not hold the app source code.
 
 All files are attached to the [latest release](../../releases/latest) as release assets.
@@ -55,25 +57,9 @@ All files are attached to the [latest release](../../releases/latest) as release
 4. On the **Perf** tab set the six pack switches, the profile badge and the Wings card. The app writes the packs to your Minecraft for Windows data folder and updates `minecraftpe/global_resource_packs.json`.
 5. Click **Launch** on the Home tab.
 
-## Resource packs
-
-Both apps already contain these packs. Download a `.mcpack` here only if you want to install a pack by hand (open the file with Minecraft, or import it in Minecraft's resource pack settings).
-
-| File | Use | Version | Size | SHA-256 |
-|---|---|---|---|---|
-| [bedrock-perf-fps.mcpack](../../releases/download/v1.1.9/bedrock-perf-fps.mcpack) | FPS pack (unlocks the FPS limit; no flipbook file) | 1.0.0 | 2,878 bytes | `2634510ecd13a75cb4a31d378364c7988b72d2aaa078e42568f788036f8cbdcb` |
-| [bedrock-perf-noanim.mcpack](../../releases/download/v1.1.9/bedrock-perf-noanim.mcpack) | No-animation pack (`flipbook_textures.json` is empty) | 1.0.0 | 1,437 bytes | `bf3d4521d833e18dfd3bf544547e8b751b5e04c24b8ce5ff58451b4b9bc9fece` |
-| [bedrock-perf-noparticles.mcpack](../../releases/download/v1.1.9/bedrock-perf-noparticles.mcpack) | No-particles pack (all particles emptied) | 1.0.0 | 80,490 bytes | `a7dca5969d78d21f1e61a7cf3815edb748059b7704b80e441744805d37ca906c` |
-| [bedrock-perf-noplants.mcpack](../../releases/download/v1.1.9/bedrock-perf-noplants.mcpack) | No-plants pack (plant textures made transparent) | 1.0.0 | 27,467 bytes | `eb16eccf097ff730990e51dbdbce94ec0681bf6e8b94e78c8bc84c877c888850` |
-| [bedrock-perf-noweather.mcpack](../../releases/download/v1.1.9/bedrock-perf-noweather.mcpack) | No-weather pack (rain and snow texture made transparent) | 1.0.0 | 1,561 bytes | `c3d8bd00ab3ae572014311662b57c5efeff04aea99b35f5ca7b762ad44d69d7b` |
-| [bedrock-perf-noglint.mcpack](../../releases/download/v1.1.9/bedrock-perf-noglint.mcpack) | No-glint pack (enchanted glint textures made transparent) | 1.0.0 | 1,791 bytes | `5e4fbd209a9d0ca633a6e53da7fb6698c06a64e6ccb8977912bb367f1731eca1` |
-| [bedrock-cosmetic-wings.mcpack](../../releases/download/v1.1.9/bedrock-cosmetic-wings.mcpack) | Wings cosmetic pack (default look: Emerald, normal flap) | 1.0.0 | 5,822 bytes | `bf20aa4c47c6427d2e3fd73fb529b81aca88d977fd5bfa6c8c037242ff142838` |
-
-The apps rewrite the wings texture and animation for the color and motion you choose. The `.mcpack` here has the default look.
-
 ## What was checked, and limits
 
-- The APK, the .exe and the packs were checked as files: valid JSON and zip files, decoded textures, APK signature, alignment and badging, embedded files and text in both apps, and sizes and SHA-256 of the release downloads.
+- The APK and the .exe were checked as files: valid JSON and zip files, decoded pack textures, APK signature, alignment and badging, embedded pack files and text in both apps, and sizes and SHA-256 of the release downloads.
 - They were **not run in Minecraft** here. The wings pack was **not loaded in Minecraft**, so whether the game accepts the extra player render controller and how the wings, colors and flap motion look is unverified. If a game update changes `player.entity.json` and the wings stop showing, switch Wings off on the Perf page to remove the pack.
 - The Wings card, the badge chip and the new buttons were not viewed on a phone or on Windows.
 - No FPS gain is claimed. Measure FPS on your own device, with the same world and view.
