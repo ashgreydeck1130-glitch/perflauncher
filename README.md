@@ -1,63 +1,47 @@
 # PerfLauncher
 
-Android app and Windows PC companion app for your own Minecraft (Bedrock) on Android, with six client-side performance resource packs and launcher cosmetics built in. No ads, no telemetry, no account login, no game files changed.
+Android app and Windows PC companion app for your own Minecraft (Bedrock), with six client-side performance resource packs built in. No ads, no telemetry, no account login, no game files changed.
 
-## Download (release v1.2.0)
+## Download (release v1.2.1)
 
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
-| [PerfLauncher-1.2.0-arm64.apk](../../releases/download/v1.2.0/PerfLauncher-1.2.0-arm64.apk) | Android app 1.2.0 (versionCode 62532272), arm64-v8a, signed release APK | 22,999,891 bytes | `b5fd971591e4380526aa1d1b44e65d2d68d1373a32fe49d2dfd33069f05b8209` |
-| [PerfLauncherPC-1.8.0-win-x64.exe](../../releases/download/v1.2.0/PerfLauncherPC-1.8.0-win-x64.exe) | Windows PC companion app 1.8.0, .NET 8 single-file host | 619,594 bytes | `93531e7292dc27156366b3efa42adf4428f656c88945d1f23c3e37573306765e` |
+| [PerfLauncher-1.2.1-arm64.apk](../../releases/download/v1.2.1/PerfLauncher-1.2.1-arm64.apk) | Android app 1.2.1 (versionCode 62534196), arm64-v8a, signed release APK | 22,977,836 bytes | `cce52b8a36f30c4b2dc5c968563be5b9afaf145265d43992f524bcb0aa1526b3` |
+| [PerfLauncherPC-1.8.1-win-x64.exe](../../releases/download/v1.2.1/PerfLauncherPC-1.8.1-win-x64.exe) | Windows PC companion app 1.8.1, .NET 8 single-file host | 564,810 bytes | `42982893576ff42bd90b1eb234b433b40596f8661c7a1c6b172f2614b8bb7454` |
 
-The six performance resource packs (FPS, No Animations, No Particles, No Plants, No Weather, No Glint) and the angel Wings cosmetic pack are bundled inside both apps. You do not need to install them by hand. This repository stores only the README, NOTICE, LICENSE and the release downloads; no Minecraft files and no third-party APKs are here.
+The six performance resource packs (FPS, No Animations, No Particles, No Plants, No Weather, No Glint) are bundled inside both apps. You do not need to install them by hand. There are no cosmetics in this release: no wings pack and no profile badge. This repository stores only the README, NOTICE, LICENSE and the release downloads; no Minecraft files and no third-party APKs are here.
 
-## New in this release
+## New in this release: all cosmetics removed (Android 1.2.1, Windows PC 1.8.1)
 
-### Angel wings (Android 1.2.0, Windows PC 1.8.0)
-
-- The Wings pack is rebuilt as feathered angel wings. Each wing has six long feathers whose top edges rise and fall in an arc from the shoulder, a layered top ridge and a root pad that joins the wing to the back (11 cubes per wing, span about 27 blocks, top about y 34). Feather textures are bright at the tip and shaded at the root with barb grooves.
-- Default wing color is now Classic (white). Emerald, Diamond, Gold, Redstone and Amethyst tint the same feathers. Wing motion (Off, Slow, Normal, Fast) is unchanged.
-- The wings are client-side only: your skin, cape, armor and held items stay the same. Other players see the wings only if they also use the pack. No game files or gameplay change.
-- Pack version is 1.1.0.
-
-### Launcher cosmetics work out of the box
-
-- Emerald is now the default profile badge on both apps. If you picked None before, it stays None; tap Emerald or another badge to turn one on.
-- Android: the badge card shows a live "Home preview" chip that changes on each tap, and the badge chip in the Home tip row is brighter (11sp bold).
-- Windows PC: the home card badge and badge card highlight work the same way as before.
-- Badges are a launcher look only; they do not change Minecraft.
+- The wings cosmetic resource pack and the launcher profile badges lowered game FPS, so they are removed completely from both apps: no wings assets, no badge or wings cards, chips or settings, and no cosmetic code.
+- Upgrading removes the old wings pack folder `bedrock_cosmetic_wings` and its entry in `global_resource_packs.json` from each game data folder the app manages, so the old pack is not left active. The old pack was on by default in 1.2.0 / 1.8.0; if your FPS dropped after that update, install this build, open the app and launch the game once (or run Launch) to clear it.
+- To clear it by hand: delete `resource_packs/bedrock_cosmetic_wings` in your Minecraft data folder, and remove the pack entry with id `d4f2a6b1-8c3e-4f5a-9b7d-1e2c3a4b5d6f` from `minecraftpe/global_resource_packs.json`.
+- Kept unchanged: the six performance packs, Quick set (All packs ON / All packs OFF), FPS unlocker table, Switcher and Launch check.
 
 ### Version notes
 
-- Android 1.2.0 (versionCode 62532272) installs as an update over 1.1.9; same package id and signing key, your settings stay.
-- Windows PC 1.8.0 needs the free Microsoft .NET 8 Desktop Runtime x64.
+- Android 1.2.1 (versionCode 62534196) installs as an update over 1.2.0 and older; same package id and signing key, your settings stay.
+- Windows PC 1.8.1 needs the free Microsoft .NET 8 Desktop Runtime x64.
 
 ## Android install
 
-1. Open the APK link above on the phone and download `PerfLauncher-1.2.0-arm64.apk`.
-2. Install it. Android may ask to allow installs from the browser. It is signed with the PerfLauncher release key, so 1.2.0 installs over 1.1.9 as an update.
+1. Open the APK link above on the phone and download `PerfLauncher-1.2.1-arm64.apk`.
+2. Install it. Android may ask to allow installs from the browser. It is signed with the PerfLauncher release key, so 1.2.1 installs over 1.2.0 and older as an update.
 3. Open PerfLauncher. On first run you get a setup console and the Licence Agreement.
-4. Choose Minecraft, select the packs and cosmetics you want, then press Launch.
-
-### Launcher cosmetics (Android)
-
-- Home screen, tip row: shows your profile badge.
-- Settings -> Performance -> Profile badge (launcher look): pick None, Emerald, Diamond, Gold, Redstone or Amethyst. The Home preview chip shows the result.
-- Settings -> Performance -> Wings (in Minecraft): turn on the pack, pick the wing color (Classic white by default), wing motion, and press Save. Then launch Minecraft.
+4. Choose Minecraft, select the performance packs you want, then press Launch. The old wings pack is deleted from your version data at this launch.
 
 ## Windows PC
 
-1. Download `PerfLauncherPC-1.8.0-win-x64.exe` and run it. It needs the .NET 8 Desktop Runtime x64 (free from Microsoft).
+1. Download `PerfLauncherPC-1.8.1-win-x64.exe` and run it. It needs the .NET 8 Desktop Runtime x64 (free from Microsoft).
 2. First launch opens a setup console and the Licence Agreement.
-3. Point it at your Minecraft 1.21.x installation, choose packs and cosmetics, then press Launch.
-4. Badge: Home card -> Profile badge. Wings: Wings card -> enable, color, motion.
+3. Point it at your Minecraft 1.21.x installation, choose the performance packs you want, then press Launch. The old wings pack is deleted from your data folder at Launch.
 
 ## Limits and honest notes
 
-- Built offline and signed with the user's own signing key. Not tested on a phone, on Windows or in Minecraft by the builder. The new wing look was not viewed in Minecraft; the badge preview and chip were not viewed on a phone or on Windows.
+- Built offline and signed with the user's own signing key. Not tested on a phone, on Windows or in Minecraft by the builder.
 - The launcher helps install client-side resource packs. It does not change your Minecraft account, licence, gameplay or game files.
 - No FPS gain is claimed. FPS depends on your device, world and settings.
-- Builds are checked as files: version, signature, zipalign, embedded pack files and SHA-256.
+- Builds are checked as files: version, signature, zipalign, embedded pack files, strings and SHA-256. The 1.2.1 APK and 1.8.1 EXE contain no cosmetics assets and no cosmetics settings UI; only the legacy cleanup strings remain.
 - Always compare the SHA-256 of your download with the table above.
 
 ## Legal
