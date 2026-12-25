@@ -1,3 +1,4 @@
+# retry 2
 name: upload-release-assets
 on:
   push:
@@ -14,8 +15,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p upload
-          curl -fsSL -o upload/PerfLauncher-1.2.2-arm64.apk "https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncher-1.2.2-arm64.apk?b=122"
-          curl -fsSL -o upload/PerfLauncherPC-1.8.2-win-x64.exe "https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncherPC-1.8.2-win-x64.exe?b=122"
+          curl -fsSL -o upload/PerfLauncher-1.2.2-arm64.apk "https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncher-1.2.2-arm64.apk?b=122r2"
+          curl -fsSL -o upload/PerfLauncherPC-1.8.2-win-x64.exe "https://perflauncher-download-dzj1ry-preview.freebuff.site/downloads/PerfLauncherPC-1.8.2-win-x64.exe?b=122r2"
           printf '%s  %s\n' 6cb6979259cdc01f17771e74118701029c1f316dc636b716a630ef1266342a16 PerfLauncher-1.2.2-arm64.apk 6302e7818e2fc9fd64302a83d74b48afca2ea42ea7b0038455d5a42e49e873eb PerfLauncherPC-1.8.2-win-x64.exe > checksums.txt
           (cd upload && sha256sum -c ../checksums.txt)
       - name: Upload to release v1.2.2
