@@ -180,6 +180,22 @@ Changes made in this fork (2026-12-25):
       game show up after the next world load or game restart. The Licence
       Agreement is version 1.2.
     - No new permissions and no network calls.
+  * Windows PC visual fixes (version 1.13.0): fixed visual problems on the main
+    launcher (Home page). The hero artwork (emblem, rings, light sweep,
+    sparks) is kept in its own 250 px right column so text and buttons never
+    overlap it; the two hero buttons fit the minimum window width. The start
+    window is clamped to the desktop work area and centered so it fits small
+    screens. The hero artwork is cached in a bitmap, the animation runs only
+    while Home is visible, and the window is double buffered and composited to
+    stop text flicker. Page and sidebar backdrops are painted in their own
+    client coordinates so cards, buttons and the sidebar brand mark show the
+    correct backdrop behind their rounded corners. Long data folder paths on
+    the Bedrock Edition apps card are shortened in the middle with the full
+    path in a tooltip. Bright theme colours (amber, yellow, light custom
+    colours) use dark text on filled buttons and emblems. Icon chips are
+    brighter, theme colour dots are 32 px, and the footer has more bottom
+    space. No new permissions, no network calls, no change to packs, Inject
+    client, Switcher or settings. Android is unchanged (1.5.0).
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for

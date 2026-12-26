@@ -10,7 +10,7 @@ login, no game files changed.
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
 | [PerfLauncher-1.5.0-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.0-arm64.apk) | Android app 1.5.0 (versionCode 62563273), arm64-v8a, signed release APK, **Inject client** into the open game | 23,201,905 bytes | `2b03ba4de60888f43c99bffc46d3f3d7816dfc9e0e59b631d84ebff3ab09a9d2` |
-| [PerfLauncherPC-1.12.0-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.12.0-win-x64.exe) | Windows PC companion app 1.12.0, .NET 8 single-file host, **Inject client** into the open game, new GUI | 907,852 bytes | `b94b6ecead506f69ca1d6a29e0ca4d44e5e1733188315cbb538d9bcc7987e015` |
+| [PerfLauncherPC-1.13.0-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.13.0-win-x64.exe) | Windows PC companion app 1.13.0, .NET 8 single-file host, **Inject client** into the open game, visual fixes on the main launcher | 911,436 bytes | `df35815999d2e5ce536b989ba60d05497afa70f7c29dd2f48e085d34b2a6b247` |
 
 All 21 packs are bundled inside both apps; you do not need to install them by
 hand. The 6 core packs start ON; the 15 new packs start OFF. There are no
@@ -47,7 +47,35 @@ you back to it.
 - 1.5.0 installs as an update over 1.4.0 (same package id and signing key,
   your settings stay).
 
-### Windows PC 1.12.0
+### Windows PC 1.13.0 visual fixes (main launcher)
+
+Version 1.13.0 fixes visual problems on the Home page of the PC app:
+
+- **Hero card**: the artwork (emblem, orbit rings, light sweep, sparks) now
+  stays in its own 250 px column on the right. Text, buttons and the tip never
+  run under the artwork. The **Inject client** and **Launch game** buttons are
+  158 and 146 px wide so both fit at the minimum window width.
+- **Window size**: at start the window is clamped to the desktop work area and
+  centered, so it fits on small screens (for example 1366 x 768).
+- **No flicker**: the hero artwork is drawn once into a bitmap and reused by
+  every child control, the animation runs only while Home is visible, and the
+  window and controls use double buffering plus window compositing.
+- **Backdrop**: cards, buttons and the sidebar brand mark now show the real
+  page or sidebar backdrop behind their rounded corners (painted in the page's
+  own coordinates, not shifted by the control position).
+- **Long paths**: the Bedrock Edition apps card shows a shortened data folder
+  path (`C:\...\LocalState\games\com.mojang`); the full path is in the
+  tooltip, so a long `C:\Users\...` path no longer clips at the card edge.
+- **Bright theme colours**: amber, yellow and light custom colours use dark
+  text on filled buttons and on the hero emblem, so labels stay readable.
+- **Small polish**: icon chips use a brighter glyph and border, theme colour
+  dots are 32 px to line up with the More colours button, and the Home page
+  footer has more space below it.
+- Not viewed on a Windows screen: these fixes were built and checked as files
+  only. Please check the Home page on your PC and report anything that still
+  looks wrong.
+
+### Windows PC 1.12.0: Inject client into the open game (kept in 1.13.0)
 
 - New **Inject client** button on the Home hero, next to **Launch game**. The
   old Data folder button is an **Open folder** link on the Bedrock Edition
@@ -73,18 +101,22 @@ you back to it.
   running.
 - Pack files changed while the game is open show up when the world loads
   again or after a game restart.
-- The Licence Agreement is now version 1.2 and describes Inject client and
-  `PerfClient.dll`. It is shown once after this update; `settings.json` stays.
+- The Licence Agreement is version 1.2 and describes Inject client and
+  `PerfClient.dll`. It is shown once after the 1.12.0 update; `settings.json`
+  stays. 1.13.0 installs over 1.12.0 in the same folder and the accepted
+  Licence stays accepted.
 
 ### Not tested yet
 
 The Inject client buttons, the return-to-game step, the new notification
 action and the real injection were built and checked as files only. They were
 not run on a phone or on Windows, and no game process was available, so any
-effect on FPS is not measured. If Windows reports that the game process cannot
-be opened, run PerfLauncher PC as administrator.
+effect on FPS is not measured. The Windows PC 1.13.0 visual fixes were also
+checked as files only and were not viewed on a Windows screen. If Windows
+reports that the game process cannot be opened, run PerfLauncher PC as
+administrator.
 
-### Windows PC 1.10.0 look (kept in 1.12.0)
+### Windows PC 1.10.0 look (kept in 1.13.0)
 
 - Left sidebar with Home / Performance / Switcher / Log navigation; hero banner
   with lightning emblem and aurora orbs; grouped Core (6, default ON), Extra
@@ -129,7 +161,7 @@ be opened, run PerfLauncher PC as administrator.
 
 ## Windows PC
 
-1. Download `PerfLauncherPC-1.12.0-win-x64.exe` and run it. It needs the
+1. Download `PerfLauncherPC-1.13.0-win-x64.exe` and run it. It needs the
    .NET 8 Desktop Runtime x64 (free from Microsoft).
 2. First launch opens a setup console and the Licence Agreement (version
    1.2). Agree to continue.
@@ -148,7 +180,8 @@ be opened, run PerfLauncher PC as administrator.
   the return-to-game step, the "Open launcher" notification action, the live
   FPS unlocker call on Android, the Windows DLL injection and the window-to-
   front call were not run or viewed on a screen. The 3 custom look packs and
-  the 12 new packs in Minecraft were not viewed either.
+  the 12 new packs in Minecraft were not viewed either. The Windows PC 1.13.0
+  Home page visual fixes were not viewed on a Windows screen either.
 - The launcher helps install client-side resource packs. It does not change
   your Minecraft account, licence, gameplay or game files.
 - On Windows, Inject client uses standard Windows calls to load `PerfClient.dll`
@@ -163,7 +196,7 @@ be opened, run PerfLauncher PC as administrator.
   game process.
 - No FPS gain is claimed. FPS depends on your device, world and settings.
 - Builds are checked as files: version, signature, zipalign, embedded pack
-  files and helper DLL, strings and SHA-256. The 1.5.0 APK and the 1.12.0 EXE
+  files and helper DLL, strings and SHA-256. The 1.5.0 APK and the 1.13.0 EXE
   contain all 21 pack folders, no cosmetics assets and no flipbook or
   particle files in the 15 new packs.
 - Always compare the SHA-256 of your download with the table above.
