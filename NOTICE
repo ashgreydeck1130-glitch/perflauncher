@@ -158,6 +158,28 @@ Changes made in this fork (2026-12-25):
       Agreement is version 1.1 and describes Inject client and PerfClient.dll.
     - No new permissions, no network calls, no change to the 21 packs, the
       Switcher logic or the settings.
+  * Client inject update, inject into the open game (Android 1.5.0, Windows PC
+    1.12.0): Inject client now needs the game already open.
+    - Android: if the game is not open, it asks you to open Minecraft first
+      and does not start it. When the game is open, the tap turns the 18
+      performance packs ON and the FPS unlocker ON (the 3 custom look packs
+      keep the player's choice), applies the packs to the running game's data
+      folders, configures the FPS unlocker live in the running game process
+      and makes sure the client overlay services are active, then brings the
+      running game back to the front and keeps its launch intent. The
+      foreground notification now has an "Open launcher" action that opens
+      the launcher Home while the game stays open, so Inject client can be
+      used while the game is open; returning to the game keeps the original
+      launch intent.
+    - Windows PC: if Minecraft is closed, it logs that and does not start the
+      game. When Minecraft is open, it turns the 18 performance packs ON (the
+      3 look packs keep the player's choice), applies the packs to every
+      ready data folder, loads PerfClient.dll into the running Minecraft
+      process with LoadLibraryW, and brings the running Minecraft window back
+      to the front (restores it if minimized). Pack files changed in a running
+      game show up after the next world load or game restart. The Licence
+      Agreement is version 1.2.
+    - No new permissions and no network calls.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
