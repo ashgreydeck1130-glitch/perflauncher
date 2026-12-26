@@ -9,8 +9,8 @@ login, no game files changed.
 
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
-| [PerfLauncher-1.5.7-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.7-arm64.apk) | Android app 1.5.7 (versionCode 62630989), arm64-v8a, signed release APK, 21 packs, Accept sound loops and stops on Launch, Inject client fix, Licence Agreement on every start | 23,201,905 bytes | `5bd87a93f1f8ea242b0e20de34b2ed4edb97cd5f7b5281a01c827b462eaa6486` |
-| [PerfLauncherPC-1.15.4-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.4-win-x64.exe) | Windows PC companion app 1.15.4, .NET 8 single-file host, 21 packs, Accept sound loops and stops on Launch game, Inject client into the open game, setup console and Licence Agreement on every start | 1,201,740 bytes | `824b9cc3972a8f55be4acd5c1a0e72740d8986201855966351d885e1bad4aa1e` |
+| [PerfLauncher-1.5.8-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.8-arm64.apk) | Android app 1.5.8 (versionCode 62631437), arm64-v8a, signed release APK, 21 packs, Max performance quick set, Accept sound loops and stops on Launch, Inject client fix, Licence Agreement on every start | 23,201,905 bytes | `32821b183b132aec37fcf5bb3c48de09a0f7c651450e17e04ab437e90a1f76ff` |
+| [PerfLauncherPC-1.15.5-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.5-win-x64.exe) | Windows PC companion app 1.15.5, .NET 8 single-file host, 21 packs, Max performance quick set, Accept sound loops and stops on Launch game, Inject client into the open game, setup console and Licence Agreement on every start | 1,203,788 bytes | `a5d9e93502dfc050abe30f6204001991e12d8154d531da5a59caaaa1f97397a1` |
 
 All 21 packs are bundled inside both apps: 6 core packs start ON, 12 extra
 performance packs start OFF and 3 custom look packs start OFF. Cosmetics are
@@ -18,11 +18,19 @@ removed: no wings pack and no profile badge. This repository stores only
 README, NOTICE, LICENSE and the release downloads; no Minecraft files and no
 third-party APKs are here. No song is inside the apps.
 
+## Max performance (1.5.8 / 1.15.5)
+
+On the Performance page, in the **Quick set** card, tap **Max performance**.
+One tap turns all 18 performance packs ON (6 core + 12 extra visual-strip
+packs) and keeps the 3 custom look packs OFF. The FPS unlocker is not changed.
+On Android the switches apply at the next Launch; on Windows PC the pack
+files are applied to every ready data folder at once. **All packs ON** and
+**All packs OFF** still set all 21 switches.
+
 ## Review cleanup build (1.5.7 / 1.15.4)
 
 - Reverted the 1x1 texture resize from 1.5.6/1.15.3. Hidden particle and
   glint textures are transparent images of the normal vanilla size again.
-  The resize was not tested in Minecraft and saved only about 0.4 MB.
 - Reverted the extra pack version bump. All five rebuilt core packs are back
   at version 1.0.0 with their original descriptions.
 - Removed unused `.mcpack` zip output from `pack-src/build_perf_packs.py`.
@@ -41,9 +49,10 @@ third-party APKs are here. No song is inside the apps.
   exist in the world; only their look changes).
 - **No-weather:** rain and snow streaks are transparent; weather still runs.
 - **FPS pack:** slows animated textures; No-animation sits above it.
-- **Optional packs you can switch ON in Perf:** No-clouds, No-sun, No-moon,
-  No-end-sky, No-end-flash, No-cracks, No-pumpkin-blur, No-nausea-overlay,
-  No-beacon-beam, No-crystal-beam, No-guardian-beam, No-book-shadow.
+- **Optional packs you can switch ON in Perf (or switch all on with Max
+  performance):** No-clouds, No-sun, No-moon, No-end-sky, No-end-flash,
+  No-cracks, No-pumpkin-blur, No-nausea-overlay, No-beacon-beam,
+  No-crystal-beam, No-guardian-beam, No-book-shadow.
 - **Limit:** RenderDragon's own render targets, fog, lighting, shaders and GPU
   buffer memory belong to the game engine. A resource pack does not change
   them. No FPS or memory gain is claimed or measured.
@@ -104,7 +113,7 @@ third-party APKs are here. No song is inside the apps.
 
 **Android**
 
-1. Download and install `PerfLauncher-1.5.7-arm64.apk` (update over older
+1. Download and install `PerfLauncher-1.5.8-arm64.apk` (update over older
    versions; your settings stay).
 2. Open PerfLauncher once, then close it. Copy your own `accept.mp3` into
    `Android/data/org.levimc.launcher/files/` if you want your own sound.
@@ -115,7 +124,7 @@ third-party APKs are here. No song is inside the apps.
 
 **Windows PC**
 
-1. Download `PerfLauncherPC-1.15.4-win-x64.exe` and run it. It needs the
+1. Download `PerfLauncherPC-1.15.5-win-x64.exe` and run it. It needs the
    .NET 8 Desktop Runtime x64 (free from Microsoft).
 2. Put your own `accept.mp3` next to the EXE if you want your own sound
    (optional; without it the embedded original jingle plays).
@@ -128,11 +137,12 @@ third-party APKs are here. No song is inside the apps.
 ## Limits and honest notes
 
 - Built offline and signed with the user's own signing key. Not tested on a
-  phone, on Windows or in Minecraft by the builder. The pack overrides, the
-  sound loop and stop, the Inject client buttons, the game notification, the
-  help dialog, the Licence Agreement screens and the PC main launcher fixes
-  were checked as files only (version, signature, zipalign, pack contents,
-  strings, SHA-256) and were not run or viewed on a device.
+  phone, on Windows or in Minecraft by the builder. The Max performance
+  button, the pack overrides, the sound loop and stop, the Inject client
+  buttons, the game notification, the help dialog, the Licence Agreement
+  screens and the PC main launcher fixes were checked as files only (version,
+  signature, zipalign, pack contents, strings, SHA-256) and were not run or
+  viewed on a device.
 - No FPS gain is claimed or measured. FPS and memory depend on your device,
   world and settings.
 - The apps contain no copyrighted song. The PC app has an original jingle made
