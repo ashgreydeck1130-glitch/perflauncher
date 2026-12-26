@@ -129,10 +129,17 @@ Changes made in this fork (2026-12-25):
       FPS, No-plants, No-weather, No-glint, then the 12 extra packs. The
       first six still default to ON; the 15 new packs default to OFF.
     - Windows PC companion app versions 1.2.0 to 1.9.0.
+  * Windows PC GUI refresh (version 1.10.0): new left sidebar navigation and
+    themed brand mark, accent-painted hero banner, grouped Core / Extra /
+    Custom pack sections with On/Off state pills, new Switcher and Log page
+    headers with actions, dark Explorer scrollbars where Windows supports
+    them, rounded window corners on Windows 11, and Licence Agreement header
+    colours that follow the theme colour. No new permissions, no network
+    calls, no change to the 21 packs, the Switcher logic or the settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
-    setup console, Licence Agreement window, six performance pack switches,
-    quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
-    installed Bedrock Edition apps. No telemetry and no network calls.
+    setup console, Licence Agreement window, full pack switches
+    (21 packs), quick-set buttons, Java-to-Bedrock pack Switcher and a launch
+    check for installed Bedrock Edition apps. No telemetry and no network calls.
   * New mod package file type ".perf" (Android 1.1.5): a .perf file is a zip
     with the mods/<name>/ folder (manifest.json at its root), the same layout
     as a .mcmod, which is still accepted. Opening a .perf file from a file
