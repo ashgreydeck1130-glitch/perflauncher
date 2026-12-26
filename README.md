@@ -10,7 +10,7 @@ login, no game files changed.
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
 | [PerfLauncher-1.5.0-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.0-arm64.apk) | Android app 1.5.0 (versionCode 62563273), arm64-v8a, signed release APK, **Inject client** into the open game | 23,201,905 bytes | `2b03ba4de60888f43c99bffc46d3f3d7816dfc9e0e59b631d84ebff3ab09a9d2` |
-| [PerfLauncherPC-1.13.0-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.13.0-win-x64.exe) | Windows PC companion app 1.13.0, .NET 8 single-file host, **Inject client** into the open game, visual fixes on the main launcher | 911,436 bytes | `df35815999d2e5ce536b989ba60d05497afa70f7c29dd2f48e085d34b2a6b247` |
+| [PerfLauncherPC-1.14.0-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.14.0-win-x64.exe) | Windows PC companion app 1.14.0, .NET 8 single-file host, **Inject client** into the open game, setup console and Licence Agreement back (v1.3), Accept sound, main launcher fixes | 1,195,596 bytes | `978b76b1c21b29184e9ff2d894edcf4c170fdb942547cd4bc8651ce6639401ee` |
 
 All 21 packs are bundled inside both apps; you do not need to install them by
 hand. The 6 core packs start ON; the 15 new packs start OFF. There are no
@@ -47,35 +47,38 @@ you back to it.
 - 1.5.0 installs as an update over 1.4.0 (same package id and signing key,
   your settings stay).
 
-### Windows PC 1.13.0 visual fixes (main launcher)
+### Windows PC 1.14.0 fixes (main launcher)
 
-Version 1.13.0 fixes visual problems on the Home page of the PC app:
+Version 1.14.0 fixes the left sidebar, brings back the setup console and
+Licence Agreement, and adds a sound when you accept:
 
-- **Hero card**: the artwork (emblem, orbit rings, light sweep, sparks) now
-  stays in its own 250 px column on the right. Text, buttons and the tip never
-  run under the artwork. The **Inject client** and **Launch game** buttons are
-  158 and 146 px wide so both fit at the minimum window width.
-- **Window size**: at start the window is clamped to the desktop work area and
-  centered, so it fits on small screens (for example 1366 x 768).
-- **No flicker**: the hero artwork is drawn once into a bitmap and reused by
-  every child control, the animation runs only while Home is visible, and the
-  window and controls use double buffering plus window compositing.
-- **Backdrop**: cards, buttons and the sidebar brand mark now show the real
-  page or sidebar backdrop behind their rounded corners (painted in the page's
-  own coordinates, not shifted by the control position).
-- **Long paths**: the Bedrock Edition apps card shows a shortened data folder
-  path (`C:\...\LocalState\games\com.mojang`); the full path is in the
-  tooltip, so a long `C:\Users\...` path no longer clips at the card edge.
-- **Bright theme colours**: amber, yellow and light custom colours use dark
-  text on filled buttons and on the hero emblem, so labels stay readable.
-- **Small polish**: icon chips use a brighter glyph and border, theme colour
-  dots are 32 px to line up with the More colours button, and the Home page
-  footer has more space below it.
-- Not viewed on a Windows screen: these fixes were built and checked as files
-  only. Please check the Home page on your PC and report anything that still
-  looks wrong.
+- **Left sidebar fixed**: removed the window compositing and the wrong
+  backdrop shift added in 1.13.0. They drew large hero text over the sidebar
+  tabs. The Switcher and Log tabs are visible again.
+- **Display scaling**: the sidebar now grows with the Windows display scale
+  (244 px at 100%, 305 px at 125%, 366 px at 150%), so "PerfLauncher" no
+  longer breaks over two lines. The hero buttons size to their text and icon
+  with the current font, so "Launch game" is no longer cut to "Launch ga...".
+- **Setup console and Licence Agreement are back**: the Licence Agreement
+  version is now 1.3, so the setup console (the black progress window) and the
+  Licence Agreement window show once again on the next start.
+- **Sound on Accept**: clicking **Agree and open launcher** plays a short
+  original 3.2 s rock-style jingle embedded in the app (`accept.wav`, 282,284
+  bytes, works offline). It is an original tune made for this app. It is not
+  the YouTube song "Demon Shot" from "Goddess Drunk Reflex": that song is
+  copyrighted and is not downloaded or bundled here.
+- **Kept from 1.13.0**: hero artwork stays in its own 250 px right column
+  (text never runs under it); start window is clamped to the desktop work
+  area so it fits small screens (for example 1366 x 768); hero art is cached
+  in a bitmap and the animation runs only while Home is visible; long data
+  folder paths are shortened in the middle with the full path in the tooltip;
+  bright theme colours use dark text on buttons and emblems; icon chips are
+  brighter and theme dots are 32 px.
+- Not viewed on a Windows screen and not heard: these fixes and the Accept
+  sound were built and checked as files only. Please check the app on your PC
+  and report anything that still looks or sounds wrong.
 
-### Windows PC 1.12.0: Inject client into the open game (kept in 1.13.0)
+### Windows PC 1.12.0: Inject client into the open game (kept in 1.14.0)
 
 - New **Inject client** button on the Home hero, next to **Launch game**. The
   old Data folder button is an **Open folder** link on the Bedrock Edition
@@ -101,22 +104,21 @@ Version 1.13.0 fixes visual problems on the Home page of the PC app:
   running.
 - Pack files changed while the game is open show up when the world loads
   again or after a game restart.
-- The Licence Agreement is version 1.2 and describes Inject client and
-  `PerfClient.dll`. It is shown once after the 1.12.0 update; `settings.json`
-  stays. 1.13.0 installs over 1.12.0 in the same folder and the accepted
-  Licence stays accepted.
+- 1.14.0 installs over 1.12.0 / 1.13.0 in the same folder and `settings.json`
+  stays. The Licence Agreement is version 1.3 now, so it is shown once after
+  this update.
 
 ### Not tested yet
 
 The Inject client buttons, the return-to-game step, the new notification
 action and the real injection were built and checked as files only. They were
 not run on a phone or on Windows, and no game process was available, so any
-effect on FPS is not measured. The Windows PC 1.13.0 visual fixes were also
-checked as files only and were not viewed on a Windows screen. If Windows
-reports that the game process cannot be opened, run PerfLauncher PC as
-administrator.
+effect on FPS is not measured. The Windows PC 1.13.0 / 1.14.0 fixes and the
+Accept sound were also checked as files only: the window was not viewed on a
+Windows screen and the sound was not heard. If Windows reports that the game
+process cannot be opened, run PerfLauncher PC as administrator.
 
-### Windows PC 1.10.0 look (kept in 1.13.0)
+### Windows PC 1.10.0 look (kept in 1.14.0)
 
 - Left sidebar with Home / Performance / Switcher / Log navigation; hero banner
   with lightning emblem and aurora orbs; grouped Core (6, default ON), Extra
@@ -161,10 +163,11 @@ administrator.
 
 ## Windows PC
 
-1. Download `PerfLauncherPC-1.13.0-win-x64.exe` and run it. It needs the
+1. Download `PerfLauncherPC-1.14.0-win-x64.exe` and run it. It needs the
    .NET 8 Desktop Runtime x64 (free from Microsoft).
-2. First launch opens a setup console and the Licence Agreement (version
-   1.2). Agree to continue.
+2. On start you get the setup console (black progress window) and the Licence
+   Agreement window (version 1.3). Tick the box and click **Agree and open
+   launcher** to continue; a short jingle plays.
 3. On the Home page pick your theme colour or tune packs on the Performance
    page.
 4. Open Minecraft for Windows from the Microsoft Store or the Start menu.
@@ -180,8 +183,12 @@ administrator.
   the return-to-game step, the "Open launcher" notification action, the live
   FPS unlocker call on Android, the Windows DLL injection and the window-to-
   front call were not run or viewed on a screen. The 3 custom look packs and
-  the 12 new packs in Minecraft were not viewed either. The Windows PC 1.13.0
-  Home page visual fixes were not viewed on a Windows screen either.
+  the 12 new packs in Minecraft were not viewed either. The Windows PC
+  1.13.0 / 1.14.0 main launcher fixes were not viewed on a Windows screen
+  either, and the Accept jingle was not heard here.
+- The Accept jingle is an original tune generated for this app. The song
+  "Demon Shot" from "Goddess Drunk Reflex" is copyrighted; it is not
+  downloaded from YouTube and not included.
 - The launcher helps install client-side resource packs. It does not change
   your Minecraft account, licence, gameplay or game files.
 - On Windows, Inject client uses standard Windows calls to load `PerfClient.dll`
@@ -196,9 +203,9 @@ administrator.
   game process.
 - No FPS gain is claimed. FPS depends on your device, world and settings.
 - Builds are checked as files: version, signature, zipalign, embedded pack
-  files and helper DLL, strings and SHA-256. The 1.5.0 APK and the 1.13.0 EXE
-  contain all 21 pack folders, no cosmetics assets and no flipbook or
-  particle files in the 15 new packs.
+  files, helper DLL and sound file, strings and SHA-256. The 1.5.0 APK and the
+  1.14.0 EXE contain all 21 pack folders, no cosmetics assets and no flipbook
+  or particle files in the 15 new packs.
 - Always compare the SHA-256 of your download with the table above.
 
 ## Legal

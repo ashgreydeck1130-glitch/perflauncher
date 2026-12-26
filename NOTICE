@@ -196,6 +196,17 @@ Changes made in this fork (2026-12-25):
     brighter, theme colour dots are 32 px, and the footer has more bottom
     space. No new permissions, no network calls, no change to packs, Inject
     client, Switcher or settings. Android is unchanged (1.5.0).
+  * Windows PC main launcher fixes (version 1.14.0): removed the window
+    compositing and the shifted backdrop paint added in 1.13.0 that drew large
+    hero text over the left sidebar; the sidebar grows with the Windows display
+    scale so the brand name no longer wraps; hero buttons size to their text
+    and icon with the current font so no label is cut; the Licence Agreement
+    version is now 1.3, so the setup console and the Licence Agreement window
+    show again once after this update; clicking Agree and open launcher plays
+    an original embedded 3.2 s rock-style jingle (accept.wav, 282,284 bytes,
+    made for this app, not the copyrighted YouTube song the user asked for).
+    No new permissions, no network calls, no change to packs, Inject client,
+    Switcher or settings. Android is unchanged (1.5.0).
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
