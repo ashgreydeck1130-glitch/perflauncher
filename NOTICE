@@ -136,10 +136,32 @@ Changes made in this fork (2026-12-25):
     them, rounded window corners on Windows 11, and Licence Agreement header
     colours that follow the theme colour. No new permissions, no network
     calls, no change to the 21 packs, the Switcher logic or the settings.
+  * Client inject (Android 1.4.0, Windows PC 1.11.0):
+    - Android: new "Inject client" button on the Home screen (also in the
+      launch menu). One tap turns the 18 performance packs ON and the FPS
+      unlocker ON (the 3 custom look packs keep the player's choice), writes
+      "(user) inject client: ..." to the launch log, then runs the normal
+      launch so the PerfLauncher client (Preloader runtime, inbuilt mods, FPS
+      unlocker table and the 21 packs) is loaded into the Bedrock process
+      with that one tap.
+    - Windows PC: new "Inject client" button on the Home hero (Data folder
+      moved to an "Open folder" link on the Bedrock Edition apps card). One
+      click turns the 18 performance packs ON (the 3 look packs keep the
+      player's choice), applies the whole pack set to every ready data
+      folder, starts the first Bedrock app that can run, then loads a bundled
+      helper, PerfClient.dll (own source, pc/PerfLauncherPC/native/PerfClient.c),
+      into the Minecraft process. The helper only sets the process priority to
+      High, turns off power throttling (EcoQoS) for that process and asks for
+      a 1 ms system timer. It does not read or change game memory, game
+      files, gameplay, accounts, anti-cheat or the Store licence check. The
+      helper is unpacked to %LOCALAPPDATA%\PerfLauncherPC\client. The Licence
+      Agreement is version 1.1 and describes Inject client and PerfClient.dll.
+    - No new permissions, no network calls, no change to the 21 packs, the
+      Switcher logic or the settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
-    setup console, Licence Agreement window, full pack switches
-    (21 packs), quick-set buttons, Java-to-Bedrock pack Switcher and a launch
-    check for installed Bedrock Edition apps. No telemetry and no network calls.
+    setup console, Licence Agreement window, six performance pack switches,
+    quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
+    installed Bedrock Edition apps. No telemetry and no network calls.
   * New mod package file type ".perf" (Android 1.1.5): a .perf file is a zip
     with the mods/<name>/ folder (manifest.json at its root), the same layout
     as a .mcmod, which is still accepted. Opening a .perf file from a file
