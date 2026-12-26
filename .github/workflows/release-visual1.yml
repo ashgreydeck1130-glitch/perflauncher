@@ -1,0 +1,47 @@
+name: release-visual1
+on:
+  push:
+    paths:
+      - '.github/workflows/release-visual1.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch, check and publish the new PC build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 6 --retry-delay 3 -o PerfLauncherPC-1.13.0-win-x64.exe "https://xpwlq-147-135-105-173.run.pinggy-free.link/PerfLauncherPC-1.13.0-win-x64.exe"
+          ls -l PerfLauncherPC-1.13.0-win-x64.exe
+          echo "df35815999d2e5ce536b989ba60d05497afa70f7c29dd2f48e085d34b2a6b247  PerfLauncherPC-1.13.0-win-x64.exe" | sha256sum -c -
+          gh release upload v1.3.0 PerfLauncherPC-1.13.0-win-x64.exe --clobber
+          gh release delete-asset v1.3.0 PerfLauncherPC-1.12.0-win-x64.exe -y || true
+          cat > notes.md <<'EOF'
+          PerfLauncher 1.5.0 (Android) + 1.13.0 (Windows PC): Inject client injects into the game that is already open and takes you back to it. The Windows PC app also gets visual fixes on the main launcher.
+
+          **Android 1.5.0 (same APK as before)**
+          - `PerfLauncher-1.5.0-arm64.apk`, 23,201,905 bytes, SHA-256 `2b03ba4de60888f43c99bffc46d3f3d7816dfc9e0e59b631d84ebff3ab09a9d2`
+          - Open the game first. Tap **Inject client** to turn the 18 performance packs and the FPS unlocker ON, inject into the running game and go back to it. If the game is not open, it asks you to open it first.
+          - The game notification has an **Open launcher** action to reach the launcher Home while the game stays open.
+
+          **Windows PC 1.13.0 (new)**
+          - `PerfLauncherPC-1.13.0-win-x64.exe`, 911,436 bytes, SHA-256 `df35815999d2e5ce536b989ba60d05497afa70f7c29dd2f48e085d34b2a6b247`
+          - Visual fixes on the main launcher (Home):
+            - The hero artwork no longer runs under the text. The emblem, rings, light sweep and sparks stay in their own 250 px column on the right.
+            - The window fits small screens (for example 1366 x 768): the start size is clamped to the desktop work area and centered.
+            - No text flicker while the hero card animates: the hero art is cached in a bitmap, the animation runs only while Home is visible, and the window is double buffered.
+            - Card corners, sidebar corners and buttons no longer show a wrong slice of the page or sidebar backdrop.
+            - Long data folder paths on the Bedrock Edition apps card are shortened in the middle; the full path is in the tooltip.
+            - Bright theme colours (amber, yellow, light custom colours) use dark text on buttons and emblems so labels stay readable.
+            - Icon chips are brighter; theme colour dots are 32 px and line up with the More colours button; the hero buttons fit at the minimum window width.
+          - **Inject client** still needs Minecraft open, loads `PerfClient.dll` into the running game and switches back to the Minecraft window. Licence Agreement version 1.2.
+          - Not tested on a Windows PC here: these are code and file checks only. Please check the Home page on your PC and report anything that still looks wrong.
+
+          **Notes**
+          - No telemetry, no ads, no cheats, no Minecraft game files changed. LICENSE and NOTICE keep the attribution.
+          EOF
+          gh release edit v1.3.0 --title "PerfLauncher 1.5.0 (Android) + 1.13.0 (Windows PC) - Inject into the open game" --notes-file notes.md
