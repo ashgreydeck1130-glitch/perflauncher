@@ -10,7 +10,7 @@ login, no game files changed.
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
 | [PerfLauncher-1.5.0-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.0-arm64.apk) | Android app 1.5.0 (versionCode 62563273), arm64-v8a, signed release APK, **Inject client** into the open game | 23,201,905 bytes | `2b03ba4de60888f43c99bffc46d3f3d7816dfc9e0e59b631d84ebff3ab09a9d2` |
-| [PerfLauncherPC-1.14.0-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.14.0-win-x64.exe) | Windows PC companion app 1.14.0, .NET 8 single-file host, **Inject client** into the open game, setup console and Licence Agreement back (v1.3), Accept sound, main launcher fixes | 1,195,596 bytes | `978b76b1c21b29184e9ff2d894edcf4c170fdb942547cd4bc8651ce6639401ee` |
+| [PerfLauncherPC-1.14.1-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.14.1-win-x64.exe) | Windows PC companion app 1.14.1, .NET 8 single-file host, **Inject client** into the open game, setup console and Licence Agreement on every start, Accept sound, main launcher fixes | 1,196,620 bytes | `9073c9e376566cc2f6eb9d9ba2ecaf30b9f8b29f41244d687ac6ceb6a9cb2dbb` |
 
 All 21 packs are bundled inside both apps; you do not need to install them by
 hand. The 6 core packs start ON; the 15 new packs start OFF. There are no
@@ -47,11 +47,17 @@ you back to it.
 - 1.5.0 installs as an update over 1.4.0 (same package id and signing key,
   your settings stay).
 
-### Windows PC 1.14.0 fixes (main launcher)
+### Windows PC 1.14.1 fixes (main launcher)
 
-Version 1.14.0 fixes the left sidebar, brings back the setup console and
-Licence Agreement, and adds a sound when you accept:
+Version 1.14.1 makes the setup console and Licence Agreement show on every
+start. Version 1.14.0 fixed the left sidebar and added the Accept sound:
 
+- **Setup console and Licence Agreement on every start (1.14.1)**: each
+  launch shows the black setup console window (progress bars), then the
+  Licence Agreement window (version 1.3). The launcher opens only after you
+  tick the box and click **Agree and open launcher** (the Accept sound plays).
+  **Decline and exit** closes the app. The accepted version is still saved in
+  `settings.json`, but it no longer skips these windows.
 - **Left sidebar fixed**: removed the window compositing and the wrong
   backdrop shift added in 1.13.0. They drew large hero text over the sidebar
   tabs. The Switcher and Log tabs are visible again.
@@ -59,9 +65,6 @@ Licence Agreement, and adds a sound when you accept:
   (244 px at 100%, 305 px at 125%, 366 px at 150%), so "PerfLauncher" no
   longer breaks over two lines. The hero buttons size to their text and icon
   with the current font, so "Launch game" is no longer cut to "Launch ga...".
-- **Setup console and Licence Agreement are back**: the Licence Agreement
-  version is now 1.3, so the setup console (the black progress window) and the
-  Licence Agreement window show once again on the next start.
 - **Sound on Accept**: clicking **Agree and open launcher** plays a short
   original 3.2 s rock-style jingle embedded in the app (`accept.wav`, 282,284
   bytes, works offline). It is an original tune made for this app. It is not
@@ -78,7 +81,7 @@ Licence Agreement, and adds a sound when you accept:
   sound were built and checked as files only. Please check the app on your PC
   and report anything that still looks or sounds wrong.
 
-### Windows PC 1.12.0: Inject client into the open game (kept in 1.14.0)
+### Windows PC 1.12.0: Inject client into the open game (kept in 1.14.1)
 
 - New **Inject client** button on the Home hero, next to **Launch game**. The
   old Data folder button is an **Open folder** link on the Bedrock Edition
@@ -104,21 +107,21 @@ Licence Agreement, and adds a sound when you accept:
   running.
 - Pack files changed while the game is open show up when the world loads
   again or after a game restart.
-- 1.14.0 installs over 1.12.0 / 1.13.0 in the same folder and `settings.json`
-  stays. The Licence Agreement is version 1.3 now, so it is shown once after
-  this update.
+- 1.14.1 installs over 1.14.0 / 1.13.0 / 1.12.0 in the same folder and
+  `settings.json` stays.
 
 ### Not tested yet
 
 The Inject client buttons, the return-to-game step, the new notification
 action and the real injection were built and checked as files only. They were
 not run on a phone or on Windows, and no game process was available, so any
-effect on FPS is not measured. The Windows PC 1.13.0 / 1.14.0 fixes and the
+effect on FPS is not measured. The Windows PC 1.13.0 to 1.14.1 fixes, the
+start flow (setup console and Licence Agreement on every start) and the
 Accept sound were also checked as files only: the window was not viewed on a
 Windows screen and the sound was not heard. If Windows reports that the game
 process cannot be opened, run PerfLauncher PC as administrator.
 
-### Windows PC 1.10.0 look (kept in 1.14.0)
+### Windows PC 1.10.0 look (kept in 1.14.1)
 
 - Left sidebar with Home / Performance / Switcher / Log navigation; hero banner
   with lightning emblem and aurora orbs; grouped Core (6, default ON), Extra
@@ -163,11 +166,12 @@ process cannot be opened, run PerfLauncher PC as administrator.
 
 ## Windows PC
 
-1. Download `PerfLauncherPC-1.14.0-win-x64.exe` and run it. It needs the
+1. Download `PerfLauncherPC-1.14.1-win-x64.exe` and run it. It needs the
    .NET 8 Desktop Runtime x64 (free from Microsoft).
-2. On start you get the setup console (black progress window) and the Licence
-   Agreement window (version 1.3). Tick the box and click **Agree and open
-   launcher** to continue; a short jingle plays.
+2. Every start shows the setup console (black progress window), then the
+   Licence Agreement window (version 1.3). Tick the box and click **Agree and
+   open launcher** to continue; a short jingle plays. Decline and exit closes
+   the app.
 3. On the Home page pick your theme colour or tune packs on the Performance
    page.
 4. Open Minecraft for Windows from the Microsoft Store or the Start menu.
@@ -184,8 +188,9 @@ process cannot be opened, run PerfLauncher PC as administrator.
   FPS unlocker call on Android, the Windows DLL injection and the window-to-
   front call were not run or viewed on a screen. The 3 custom look packs and
   the 12 new packs in Minecraft were not viewed either. The Windows PC
-  1.13.0 / 1.14.0 main launcher fixes were not viewed on a Windows screen
-  either, and the Accept jingle was not heard here.
+  1.13.0 to 1.14.1 main launcher fixes and the every-start console and
+  Licence Agreement were not viewed on a Windows screen either, and the
+  Accept jingle was not heard here.
 - The Accept jingle is an original tune generated for this app. The song
   "Demon Shot" from "Goddess Drunk Reflex" is copyrighted; it is not
   downloaded from YouTube and not included.
@@ -204,7 +209,7 @@ process cannot be opened, run PerfLauncher PC as administrator.
 - No FPS gain is claimed. FPS depends on your device, world and settings.
 - Builds are checked as files: version, signature, zipalign, embedded pack
   files, helper DLL and sound file, strings and SHA-256. The 1.5.0 APK and the
-  1.14.0 EXE contain all 21 pack folders, no cosmetics assets and no flipbook
+  1.14.1 EXE contain all 21 pack folders, no cosmetics assets and no flipbook
   or particle files in the 15 new packs.
 - Always compare the SHA-256 of your download with the table above.
 

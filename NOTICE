@@ -207,6 +207,13 @@ Changes made in this fork (2026-12-25):
     made for this app, not the copyrighted YouTube song the user asked for).
     No new permissions, no network calls, no change to packs, Inject client,
     Switcher or settings. Android is unchanged (1.5.0).
+  * Windows PC start flow (version 1.14.1): the setup console window and the
+    Licence Agreement window now show on every start of the app, not only once
+    after a licence version change. The main window opens only after the box is
+    ticked and Agree and open launcher is clicked (a short jingle plays); Decline
+    and exit closes the app. The accepted licence version is still saved in
+    settings.json. No new permissions, no network calls, no change to packs,
+    Inject client, Switcher or settings. Android is unchanged (1.5.0).
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
