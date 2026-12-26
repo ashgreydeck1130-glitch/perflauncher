@@ -256,6 +256,16 @@ Changes made in this fork (2026-12-25):
     new effects are removed by script or native code. Pack versions in the
     manifests are 1.0.1 so the game takes the updated files. No new permissions,
     no network calls, no change to Inject client, Switcher or settings.
+  * Review cleanup (Android 1.5.7, Windows PC 1.15.4): the 1x1 texture resize
+    from 1.5.6/1.15.3 was reverted because it was not tested in Minecraft and
+    saved very little memory. No-particles, No-glint, No-animation, No-plants
+    and No-weather are back to version 1.0.0 with the original texture sizes
+    and transparent overrides. The unused .mcpack zip output was removed from
+    pack-src/build_perf_packs.py; the script now only rebuilds the five pack
+    folders and copies them into both apps. Pack descriptions, README and
+    release notes no longer make texture-memory claims. The 21 packs, the
+    Accept sound loop and stop, Inject client, Switcher and settings are
+    unchanged.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
