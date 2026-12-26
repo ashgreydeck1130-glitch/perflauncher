@@ -248,6 +248,14 @@ Changes made in this fork (2026-12-25):
     which stops the replay timer, the SoundPlayer loop and closes the MCI
     alias. No new permissions, no network calls, no change to packs, Inject
     client, Switcher or settings.
+  * RenderDragon visual stripping and texture memory (Android 1.5.6, Windows PC
+    1.15.3): core packs No-particles 1.0.1 and No-glint 1.0.1 now replace each
+    hidden texture with a 1x1 transparent PNG instead of a full-size transparent
+    image, so the game loads far less texture memory for particles and glint.
+    No-animation 1.0.1 keeps the empty flipbook list (no block animation); no
+    new effects are removed by script or native code. Pack versions in the
+    manifests are 1.0.1 so the game takes the updated files. No new permissions,
+    no network calls, no change to Inject client, Switcher or settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
