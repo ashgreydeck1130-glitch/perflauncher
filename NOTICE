@@ -240,6 +240,14 @@ Changes made in this fork (2026-12-25):
     start when it stops, and the embedded original jingle loops with
     SoundPlayer.PlayLooping. No new permissions, no network calls, no change
     to packs, Inject client, Switcher or settings.
+  * Accept sound stops on Launch (Android 1.5.5, Windows PC 1.15.2): the
+    looping Accept sound now stops when the player taps Launch (Android) or
+    clicks Launch game (Windows PC) and the game starts. Android calls
+    stopAcceptSound() before the game launch intent; Windows PC calls
+    LicenseForm.StopAcceptSound() before Process.Start of the Bedrock app,
+    which stops the replay timer, the SoundPlayer loop and closes the MCI
+    alias. No new permissions, no network calls, no change to packs, Inject
+    client, Switcher or settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
