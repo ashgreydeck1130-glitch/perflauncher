@@ -214,6 +214,17 @@ Changes made in this fork (2026-12-25):
     and exit closes the app. The accepted licence version is still saved in
     settings.json. No new permissions, no network calls, no change to packs,
     Inject client, Switcher or settings. Android is unchanged (1.5.0).
+  * Own Accept sound and every-start licence (Android 1.5.2, Windows PC
+    1.15.0): the Licence Agreement now shows on every start in the Android app
+    too (tick the box and tap Accept to continue; Exit closes the app). Both
+    apps can play the player's own sound file when Accept is clicked: on
+    Windows PC an accept.mp3 or accept.wav file next to the EXE (or in
+    %LOCALAPPDATA%\PerfLauncherPC\); on Android an accept.mp3, accept.wav,
+    accept.ogg or accept.m4a file in Android/data/org.levimc.launcher/files/,
+    where the app also creates that folder and a guide file at start. No song
+    is bundled; without the player's file the PC app plays its original
+    embedded jingle and the Android app plays no sound. No new permissions,
+    no network calls, no change to packs, Inject client, Switcher or settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
