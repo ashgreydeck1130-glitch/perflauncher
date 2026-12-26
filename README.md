@@ -9,8 +9,8 @@ login, no game files changed.
 
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
-| [PerfLauncher-1.5.3-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.3-arm64.apk) | Android app 1.5.3 (versionCode 62570454), arm64-v8a, signed release APK, **Inject client** fix, Licence Agreement on every start, own Accept sound | 23,201,905 bytes | `68e6ac49c9da28d0a8d0bf36514efc0f003e50d4ce40f2959e051cb8fdb1f2cc` |
-| [PerfLauncherPC-1.15.0-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.0-win-x64.exe) | Windows PC companion app 1.15.0, .NET 8 single-file host, **Inject client** into the open game, setup console and Licence Agreement on every start, own Accept sound, main launcher fixes | 1,198,156 bytes | `0c27c142915c4f1b80ccec3dcadbfdc76086f70203f8da7ac122801aa3db2c3c` |
+| [PerfLauncher-1.5.4-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.4-arm64.apk) | Android app 1.5.4 (versionCode 62571021), arm64-v8a, signed release APK, **Inject client** fix, Licence Agreement on every start, looping own Accept sound | 23,201,905 bytes | `1a95802dd61e9310fd99790de2c1bc6f0f4a8667c0dc55e90961a0577d784c19` |
+| [PerfLauncherPC-1.15.1-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.1-win-x64.exe) | Windows PC companion app 1.15.1, .NET 8 single-file host, **Inject client** into the open game, setup console and Licence Agreement on every start, looping own Accept sound, main launcher fixes | 1,200,204 bytes | `eeeba81913f842cfb0d47d7a360bcbb3b77cdb0445de9240e739781e270399a2` |
 
 All 21 packs are bundled inside both apps. The 6 core packs start ON; the 15
 new packs start OFF. There are no cosmetics in this release: no wings pack
@@ -18,7 +18,27 @@ and no profile badge. This repository stores only README, NOTICE, LICENSE and
 the release downloads; no Minecraft files and no third-party APKs are here.
 No song is inside the apps.
 
-## Android 1.5.3: Inject client fix
+## New in 1.5.4 / 1.15.1: the Accept sound loops
+
+Both apps now repeat your own `accept.mp3` from the start when it ends.
+
+- **Android 1.5.4**: your own `accept.mp3` (or `.wav`, `.ogg`, `.m4a`) in
+  `Android/data/org.levimc.launcher/files/` repeats with
+  `MediaPlayer.setLooping(true)`. The app makes that folder and a guide file
+  `PUT accept.mp3 HERE.txt` at start; put your file next to the note, not
+  inside it. Without the file, no sound plays. On Android 11 and newer the
+  built-in Files app hides `Android/data`; use an app like ZArchiver or a USB
+  cable. 1.5.4 installs over older versions as an update (same package id and
+  signing key).
+- **Windows PC 1.15.1**: put your own `accept.mp3` or `accept.wav` in the
+  same folder as `PerfLauncherPC.exe`, or use
+  `%LOCALAPPDATA%\PerfLauncherPC\accept.mp3`. When the sound stops, the app
+  seeks to the start and plays it again (`StartAcceptLoopTimer`). Without
+  that file the embedded original jingle plays and loops with
+  `SoundPlayer.PlayLooping`.
+- No copyrighted song is bundled.
+
+## Android 1.5.3: Inject client fix (kept in 1.5.4)
 
 - **How Inject client works**: open Minecraft from the **Launch** button in
   PerfLauncher. While it runs, open the game notification and tap **Open
@@ -32,36 +52,24 @@ No song is inside the apps.
   PerfLauncher inject into it.
 - **Game notification ON by default**: the Foreground service setting (which
   shows the game notification with the **Open launcher** action) is now ON by
-  default and is turned on once when you update from 1.5.2. You can turn it
+  default and was turned on once when updating from 1.5.2. You can turn it
   OFF in Settings at any time.
-- **New help dialog**: if you tap **Inject client** when Minecraft was not
-  started from PerfLauncher, a dialog explains this and offers **Launch game
-  with client ON**. That button starts Minecraft through PerfLauncher with the
-  18 performance packs and the FPS unlocker ON.
+- **Help dialog**: if you tap **Inject client** when Minecraft was not started
+  from PerfLauncher, a dialog explains this and offers **Launch game with
+  client ON**, which starts Minecraft through PerfLauncher with the 18
+  performance packs and the FPS unlocker ON.
 - **Stronger running check**: the app also looks in its task list for the
   running game activity, and coming back to the game re-applies the client
   services.
-- Kept from earlier versions: the Android app shows the Licence Agreement on
-  every start (tick the box and tap **Accept**; **Exit** closes the app). At
-  start it makes `Android/data/org.levimc.launcher/files/` with a guide file
-  `PUT accept.mp3 HERE.txt` inside it. Put your own `accept.mp3` next to that
-  note file (not inside it); `.wav`, `.ogg` and `.m4a` also work. It plays
-  when you tap Accept. No song is bundled; without the file no sound plays.
-  On Android 11 and newer the built-in Files app hides `Android/data`; use an
-  app like ZArchiver or a USB cable. 1.5.3 installs over older versions as an
-  update (same package id and signing key).
+- **Licence Agreement on every start**: tick the box and tap **Accept**;
+  **Exit** closes the app.
 
-## Windows PC 1.15.0
+## Windows PC 1.15.0 features (kept in 1.15.1)
 
 - **Setup console and Licence Agreement on every start**: each launch shows
   the black setup console window (progress bars), then the Licence Agreement
   window (version 1.3). The launcher opens only after you tick the box and
   click **Agree and open launcher**. **Decline and exit** closes the app.
-- **Own Accept sound**: put your own `accept.mp3` (or `accept.wav`) in the
-  same folder as `PerfLauncherPC.exe`, or use
-  `%LOCALAPPDATA%\PerfLauncherPC\accept.mp3`. It plays on Agree. Without that
-  file the short original embedded jingle plays. No copyrighted song is
-  bundled.
 - **Inject client**: open Minecraft first, then press **Inject client**. It
   turns all 18 performance packs ON, applies them, loads `PerfClient.dll`
   into the running Minecraft process and switches back to the Minecraft
@@ -79,9 +87,9 @@ No song is inside the apps.
 
 ## Not tested yet
 
-All features were built and checked as files only: the Inject client buttons,
-the return-to-game step, the Android game notification and help dialog, the
-licence screens, the sound file lookup and playback, and the PC launcher
+All features were built and checked as files only: the sound loop, the Inject
+client buttons, the return-to-game step, the Android game notification and
+help dialog, the licence screens, the sound file lookup and the PC launcher
 fixes. They were not run on a phone or on Windows here, and no game process
 was available, so no effect on FPS is measured. If Windows reports that the
 game process cannot be opened, run PerfLauncher PC as administrator.
@@ -107,7 +115,7 @@ game process cannot be opened, run PerfLauncher PC as administrator.
 
 **Android**
 
-1. Download and install `PerfLauncher-1.5.3-arm64.apk` (update over older
+1. Download and install `PerfLauncher-1.5.4-arm64.apk` (update over older
    versions; your settings stay).
 2. Open PerfLauncher once, then close it. Copy your own `accept.mp3` into
    `Android/data/org.levimc.launcher/files/` if you want your own Accept
@@ -123,7 +131,7 @@ game process cannot be opened, run PerfLauncher PC as administrator.
 
 **Windows PC**
 
-1. Download `PerfLauncherPC-1.15.0-win-x64.exe` and run it. It needs the
+1. Download `PerfLauncherPC-1.15.1-win-x64.exe` and run it. It needs the
    .NET 8 Desktop Runtime x64 (free from Microsoft).
 2. Put your own `accept.mp3` in the same folder as the EXE (optional; without
    it the embedded original jingle plays).
@@ -135,12 +143,12 @@ game process cannot be opened, run PerfLauncher PC as administrator.
 ## Limits and honest notes
 
 - Built offline and signed with the user's own signing key. Not tested on a
-  phone, on Windows or in Minecraft by the builder. The Inject client
-  buttons, the return-to-game step, the game notification, the new help
-  dialog, the live FPS unlocker call on Android, the Windows DLL injection
-  and the window-to-front call were not run or viewed on a screen. The
-  licence screens, the own-sound lookup and the PC main launcher fixes were
-  not viewed or heard on a device either.
+  phone, on Windows or in Minecraft by the builder. The looping Accept
+  sound, the Inject client buttons, the return-to-game step, the game
+  notification, the help dialog, the live FPS unlocker call on Android, the
+  Windows DLL injection and the window-to-front call were not run or viewed
+  on a screen. The licence screens, the own-sound lookup and the PC main
+  launcher fixes were not viewed on a device either.
 - The apps contain no copyrighted song. The PC app has an original jingle
   made for it; the Android app has no built-in sound. Your own `accept.mp3`
   file, if you add one, plays when you accept.

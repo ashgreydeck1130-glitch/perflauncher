@@ -234,6 +234,12 @@ Changes made in this fork (2026-12-25):
     the FPS unlocker ON. The running-game check also looks at the app task
     list, and returning to the game re-applies the client services. Nothing
     else changed; PC stays at 1.15.0.
+  * Looping Accept sound (Android 1.5.4, Windows PC 1.15.1): the player's own
+    accept sound file now repeats from the start when it ends. Android uses
+    MediaPlayer.setLooping(true); Windows PC repeats the MCI playback from the
+    start when it stops, and the embedded original jingle loops with
+    SoundPlayer.PlayLooping. No new permissions, no network calls, no change
+    to packs, Inject client, Switcher or settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
