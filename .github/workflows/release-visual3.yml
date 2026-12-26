@@ -1,0 +1,41 @@
+name: release-visual3
+on:
+  push:
+    paths:
+      - '.github/workflows/release-visual3.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch, check and publish the new PC build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 6 --retry-delay 3 -o PerfLauncherPC-1.14.1-win-x64.exe "https://mcfmg-147-135-105-173.run.pinggy-free.link/PerfLauncherPC-1.14.1-win-x64.exe"
+          ls -l PerfLauncherPC-1.14.1-win-x64.exe
+          echo "9073c9e376566cc2f6eb9d9ba2ecaf30b9f8b29f41244d687ac6ceb6a9cb2dbb  PerfLauncherPC-1.14.1-win-x64.exe" | sha256sum -c -
+          gh release upload v1.3.0 PerfLauncherPC-1.14.1-win-x64.exe --clobber
+          gh release delete-asset v1.3.0 PerfLauncherPC-1.14.0-win-x64.exe -y || true
+          cat > notes.md <<'EOF'
+          PerfLauncher 1.5.0 (Android) + 1.14.1 (Windows PC): Inject client injects into the game that is already open and takes you back to it. On Windows PC the setup console and the Licence Agreement window now show on every start.
+
+          **Android 1.5.0 (same APK as before)**
+          - `PerfLauncher-1.5.0-arm64.apk`, 23,201,905 bytes, SHA-256 `2b03ba4de60888f43c99bffc46d3f3d7816dfc9e0e59b631d84ebff3ab09a9d2`
+          - Open the game first. Tap **Inject client** to turn the 18 performance packs and the FPS unlocker ON, inject into the running game and go back to it. If the game is not open, it asks you to open it first.
+          - The game notification has an **Open launcher** action to reach the launcher Home while the game stays open.
+
+          **Windows PC 1.14.1 (new)**
+          - `PerfLauncherPC-1.14.1-win-x64.exe`, 1,196,620 bytes, SHA-256 `9073c9e376566cc2f6eb9d9ba2ecaf30b9f8b29f41244d687ac6ceb6a9cb2dbb`
+          - **Setup console and Licence Agreement on every start**: each launch opens the black setup console window (progress bars), then the Licence Agreement window (version 1.3). Tick the box and click **Agree and open launcher** to open the launcher; a short original jingle plays. Clicking **Decline and exit** closes the app. The accepted version is still saved in `settings.json`, but it no longer skips these windows.
+          - Kept from 1.14.0: left sidebar fixed (Switcher and Log tabs visible again), sidebar grows with the Windows display scale so "PerfLauncher" no longer wraps, hero buttons size to their text so nothing is cut, the Accept sound, hero art in its own right column, window fits small screens, shortened folder paths, readable bright theme colours, 32 px theme dots.
+          - **Inject client** is unchanged: needs Minecraft open, loads `PerfClient.dll` into the running game and switches back to the Minecraft window.
+          - Not tested on Windows here: there is no Windows PC in the build VM. Please check the setup console, the Licence Agreement and the Accept sound on your PC.
+
+          **Notes**
+          - No telemetry, no ads, no cheats, no Minecraft game files changed. LICENSE and NOTICE keep the attribution.
+          EOF
+          gh release edit v1.3.0 --title "PerfLauncher 1.5.0 (Android) + 1.14.1 (Windows PC) - Inject into the open game" --notes-file notes.md
