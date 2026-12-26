@@ -1,0 +1,46 @@
+name: release-visual5
+on:
+  push:
+    paths:
+      - '.github/workflows/release-visual5.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch, check and publish Android 1.5.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          BASE="https://oiogl-147-135-105-173.run.pinggy-free.link"
+          curl -fL --retry 6 --retry-delay 3 -o PerfLauncher-1.5.3-arm64.apk "$BASE/PerfLauncher-1.5.3-arm64.apk"
+          ls -l PerfLauncher-1.5.3-arm64.apk
+          echo "68e6ac49c9da28d0a8d0bf36514efc0f003e50d4ce40f2959e051cb8fdb1f2cc  PerfLauncher-1.5.3-arm64.apk" | sha256sum -c -
+          gh release upload v1.3.0 PerfLauncher-1.5.3-arm64.apk --clobber
+          gh release delete-asset v1.3.0 PerfLauncher-1.5.2-arm64.apk -y || true
+          cat > notes.md <<'EOF'
+          PerfLauncher 1.5.3 (Android) + 1.15.0 (Windows PC). **Inject client** injects into the game that is already open and started from PerfLauncher, and takes you back to it. Both apps show the Licence Agreement on every start and can play your own `accept.mp3`.
+
+          **Android 1.5.3 (new) - Inject client fix**
+          - `PerfLauncher-1.5.3-arm64.apk`, 23,201,905 bytes, SHA-256 `68e6ac49c9da28d0a8d0bf36514efc0f003e50d4ce40f2959e051cb8fdb1f2cc`
+          - **Why Inject client said "Open Minecraft first"**: the check only counted games started from PerfLauncher, and the game notification (with the **Open launcher** button) was OFF by default. Minecraft opened from the home screen or Play Store is a different app, and PerfLauncher cannot inject into it.
+          - **Game notification ON by default** (turned on once on upgrade from 1.5.2; you can turn it OFF in Settings). While Minecraft runs from PerfLauncher, the notification has **Open launcher**: it opens the launcher Home with the game still open, so you can tap **Inject client**.
+          - **New help dialog**: if Inject client is tapped when Minecraft was not started from PerfLauncher, a dialog explains this and offers **Launch game with client ON**, which starts Minecraft through PerfLauncher with all 18 performance packs and the FPS unlocker ON.
+          - **Stronger running check**: besides the activity flag, the app checks its task list for the running game activity, and coming back to the game re-applies the client services.
+          - Kept from 1.5.2: Licence Agreement on every start; own Accept sound via `accept.mp3` in `Android/data/org.levimc.launcher/files/` (the app makes the folder and the `PUT accept.mp3 HERE.txt` guide file at start); the guide file is only a note - put `accept.mp3` next to it. No song is bundled; no sound without the file.
+          - Kept from 1.5.0: Inject client turns the 18 performance packs and FPS unlocker ON, applies them to the running game, injects the client and returns to the game.
+
+          **Windows PC 1.15.0 (same as before)**
+          - `PerfLauncherPC-1.15.0-win-x64.exe`, 1,198,156 bytes, SHA-256 `0c27c142915c4f1b80ccec3dcadbfdc76086f70203f8da7ac122801aa3db2c3c`
+          - Setup console and Licence Agreement on every start; own `accept.mp3` or `accept.wav` next to the EXE (or in `%LOCALAPPDATA%\PerfLauncherPC\`); without that file the embedded original jingle plays.
+          - Inject client needs Minecraft open, loads `PerfClient.dll` into the running game and switches back to the Minecraft window.
+
+          **Notes**
+          - The apps do not contain any copyrighted song. You add your own sound file yourself.
+          - No telemetry, no ads, no cheats, no Minecraft game files changed. LICENSE and NOTICE keep the attribution.
+          - These builds were checked as files only (version, signature, strings, SHA-256) and were not run on Windows or Android here. Please check Inject client on your phone and send the log if it still fails.
+          EOF
+          gh release edit v1.3.0 --title "PerfLauncher 1.5.3 (Android) + 1.15.0 (Windows PC) - Inject into the open game" --notes-file notes.md
