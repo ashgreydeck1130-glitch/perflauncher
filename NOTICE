@@ -266,6 +266,15 @@ Changes made in this fork (2026-12-25):
     release notes no longer make texture-memory claims. The 21 packs, the
     Accept sound loop and stop, Inject client, Switcher and settings are
     unchanged.
+  * Max performance quick set (Android 1.5.8, Windows PC 1.15.5): new "Max
+    performance" button in the Quick set card on the Performance page. One tap
+    turns all 18 performance packs ON (6 core + 12 extra visual-strip packs)
+    and keeps the 3 custom look packs OFF, leaving the FPS unlocker unchanged.
+    Android updates the pack switches in PerfSettings and logs the action;
+    Windows PC uses the shared ApplyPreset helper, updates every switch and
+    applies the pack choices to each ready data folder. All packs ON/OFF still
+    set all 21 switches. No new permissions, no network calls, no change to
+    pack contents, Inject client or settings.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
