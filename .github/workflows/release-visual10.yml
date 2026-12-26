@@ -1,0 +1,52 @@
+name: release-visual10
+on:
+  push:
+    paths:
+      - '.github/workflows/release-visual10.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch, check and publish Android 1.5.7 and PC 1.15.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          BASE="https://dpbbm-15-204-140-84.run.pinggy-free.link"
+          curl -fL --retry 6 --retry-delay 3 -o PerfLauncher-1.5.7-arm64.apk "$BASE/PerfLauncher-1.5.7-arm64.apk"
+          curl -fL --retry 6 --retry-delay 3 -o PerfLauncherPC-1.15.4-win-x64.exe "$BASE/PerfLauncherPC-1.15.4-win-x64.exe"
+          ls -l PerfLauncher-1.5.7-arm64.apk PerfLauncherPC-1.15.4-win-x64.exe
+          cat > sums.txt <<'EOF'
+          5bd87a93f1f8ea242b0e20de34b2ed4edb97cd5f7b5281a01c827b462eaa6486  PerfLauncher-1.5.7-arm64.apk
+          824b9cc3972a8f55be4acd5c1a0e72740d8986201855966351d885e1bad4aa1e  PerfLauncherPC-1.15.4-win-x64.exe
+          EOF
+          sha256sum -c sums.txt
+          gh release upload v1.3.0 PerfLauncher-1.5.7-arm64.apk PerfLauncherPC-1.15.4-win-x64.exe --clobber
+          gh release delete-asset v1.3.0 PerfLauncher-1.5.6-arm64.apk -y || true
+          gh release delete-asset v1.3.0 PerfLauncherPC-1.15.3-win-x64.exe -y || true
+          cat > notes.md <<'EOF'
+          PerfLauncher 1.5.7 (Android) + 1.15.4 (Windows PC). Review cleanup build: the 21 packs, the Accept sound loop and stop, Inject client, the every-start Licence Agreement and the 12 extra/3 look packs are unchanged. What the default ON packs strip is also unchanged: block animations off, particles off, plants hidden, rain/snow hidden, glint hidden.
+
+          **What changed in this cleanup**
+          - **Reverted the 1x1 texture resize** from 1.5.6/1.15.3. The hidden particle and glint textures are transparent images of the normal vanilla size again, the same safe format used before. Reason: the resize was not tested in Minecraft and could save only about 0.4 MB, so the risk was not worth it.
+          - **Reverted the unnecessary pack version bump.** No-animation, No-particles, No-plants, No-weather and No-glint are all back at version 1.0.0 with their original descriptions. The 21-pack layout is unchanged (6 core ON, 12 extra OFF, 3 custom look OFF).
+          - **Removed unused build output.** `pack-src/build_perf_packs.py` no longer writes .mcpack zip files that were never shipped; it only rebuilds the five pack folders and copies them into both apps.
+          - **Docs corrected.** Removed the texture-memory claims from the pack descriptions, README and NOTICE.
+
+          **Android 1.5.7 (new)**
+          - `PerfLauncher-1.5.7-arm64.apk`, 23,201,905 bytes, SHA-256 `5bd87a93f1f8ea242b0e20de34b2ed4edb97cd5f7b5281a01c827b462eaa6486` (versionCode 62630989, same signing key). Installs over older versions as an update.
+          - Kept: Accept sound starts on Accept, loops when it ends, stops on Launch; Inject client fix and game notification ON by default; Licence Agreement on every start; 21 packs with 6 core ON.
+
+          **Windows PC 1.15.4 (new)**
+          - `PerfLauncherPC-1.15.4-win-x64.exe`, 1,201,740 bytes, SHA-256 `824b9cc3972a8f55be4acd5c1a0e72740d8986201855966351d885e1bad4aa1e`.
+          - Kept: setup console and Licence Agreement on every start; Accept sound loops and stops on Launch game; main launcher fixes and Inject client; 21 packs with 6 core ON.
+
+          **Notes**
+          - No song is inside the apps. No telemetry, no ads, no cheats, no Minecraft game files changed. LICENSE and NOTICE keep the attribution.
+          - RenderDragon's own render targets, fog, lighting, shaders and GPU buffer memory belong to the game engine; resource packs do not change them. No FPS or memory gain is claimed or measured.
+          - These builds were checked as files only (version, signature, pack count, pack versions and image sizes, SHA-256) and were not run in Minecraft on Windows or Android here.
+          EOF
+          gh release edit v1.3.0 --title "PerfLauncher 1.5.7 (Android) + 1.15.4 (Windows PC) - Inject into the open game" --notes-file notes.md
