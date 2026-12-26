@@ -225,6 +225,15 @@ Changes made in this fork (2026-12-25):
     is bundled; without the player's file the PC app plays its original
     embedded jingle and the Android app plays no sound. No new permissions,
     no network calls, no change to packs, Inject client, Switcher or settings.
+  * Inject client fix (Android 1.5.3): the game notification (Foreground
+    service) is now ON by default and turned on once on upgrade, so the Open
+    launcher action is available while Minecraft runs; the player can still
+    turn it OFF in Settings. If Inject client is tapped when Minecraft was not
+    started from PerfLauncher, a dialog explains this and offers Launch game
+    with client ON, which starts the game with the 18 performance packs and
+    the FPS unlocker ON. The running-game check also looks at the app task
+    list, and returning to the game re-applies the client services. Nothing
+    else changed; PC stays at 1.15.0.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
