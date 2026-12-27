@@ -9,7 +9,7 @@ login, no game files changed.
 
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
-| [PerfLauncher-1.5.8-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.8-arm64.apk) | Android app 1.5.8 (versionCode 62631437), arm64-v8a, signed release APK, 21 packs, Max performance quick set, Accept sound loops and stops on Launch, Inject client fix, Licence Agreement on every start | 23,201,905 bytes | `32821b183b132aec37fcf5bb3c48de09a0f7c651450e17e04ab437e90a1f76ff` |
+| [PerfLauncher-1.5.9-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.9-arm64.apk) | Android app 1.5.9 (versionCode 62648487), arm64-v8a, signed release APK, 21 packs, Touch Button Scale over 200% in Options editor, Quick Buy: Beware the Warden!, Watermark HUD module, Max performance quick set, Accept sound loops and stops on Launch, Inject client fix, Licence Agreement on every start | 23,218,402 bytes | `f338a50df6ddcc2dc559ca3fdcaaf13733bb5fb6ce209151266ad2f4eef49f9b` |
 | [PerfLauncherPC-1.15.5-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.5-win-x64.exe) | Windows PC companion app 1.15.5, .NET 8 single-file host, 21 packs, Max performance quick set, Accept sound loops and stops on Launch game, Inject client into the open game, setup console and Licence Agreement on every start | 1,203,788 bytes | `a5d9e93502dfc050abe30f6204001991e12d8154d531da5a59caaaa1f97397a1` |
 
 All 21 packs are bundled inside both apps: 6 core packs start ON, 12 extra
@@ -17,6 +17,32 @@ performance packs start OFF and 3 custom look packs start OFF. Cosmetics are
 removed: no wings pack and no profile badge. This repository stores only
 README, NOTICE, LICENSE and the release downloads; no Minecraft files and no
 third-party APKs are here. No song is inside the apps.
+
+## Touch button scale, Quick Buy and Watermark (Android 1.5.9)
+
+These three items are in the Android app only. Windows PC stays at 1.15.5.
+
+- **Touch button scale above 200%:** open the Options editor (Content page,
+  **Edit Options**) and tap **Touch Button Scale**. Pick 50% to 500% and tap
+  **Apply**. The app writes `gfx_touchButton1..7Scale`, `gfx_moveStickScale`,
+  `gfx_altStickScale`, `gfx_touchDpadScale` and `gfx_classicButton1..5Scale`
+  to `options.txt`. Minecraft's own Customize Controls slider stops at 200%.
+  Values above 200% are written straight to `options.txt`; Minecraft may
+  still limit or reset them. Close Minecraft before applying.
+- **Quick Buy: Beware the Warden!:** new item in Quick Launch. It opens the
+  Marketplace page for **Beware the Warden!** by Lifeboat (830 Minecoins)
+  with `minecraft://?showStoreOffer=ed3111d7-bde1-4e84-a97e-8badeb1b0623`.
+  You confirm the purchase in Minecraft.
+- **Watermark (in-game HUD):** new inbuilt module in the mod menu. It shows
+  custom text (default `PerfLauncher`) in the top left corner of the game
+  screen. Change the text in the module settings (**Watermark text**). Size,
+  opacity, lock and Show Everywhere work like FPS Display; drag it in the
+  HUD Editor. Turn it on in **Modules**.
+
+Limits: the touch button scale values above 200%, the store link and the
+watermark overlay were checked as files only and were not tried in
+Minecraft. If Minecraft clamps the button scale values on load, the buttons
+stay at the game's limit.
 
 ## Max performance (1.5.8 / 1.15.5)
 
@@ -113,7 +139,7 @@ files are applied to every ready data folder at once. **All packs ON** and
 
 **Android**
 
-1. Download and install `PerfLauncher-1.5.8-arm64.apk` (update over older
+1. Download and install `PerfLauncher-1.5.9-arm64.apk` (update over older
    versions; your settings stay).
 2. Open PerfLauncher once, then close it. Copy your own `accept.mp3` into
    `Android/data/org.levimc.launcher/files/` if you want your own sound.
@@ -142,7 +168,9 @@ files are applied to every ready data folder at once. **All packs ON** and
   buttons, the game notification, the help dialog, the Licence Agreement
   screens and the PC main launcher fixes were checked as files only (version,
   signature, zipalign, pack contents, strings, SHA-256) and were not run or
-  viewed on a device.
+  viewed on a device. The Android 1.5.9 touch button scale values above 200%,
+  the Beware the Warden! store link and the Watermark HUD module were also
+  checked as files only and were not tried in the app or in Minecraft.
 - No FPS gain is claimed or measured. FPS and memory depend on your device,
   world and settings.
 - The apps contain no copyrighted song. The PC app has an original jingle made

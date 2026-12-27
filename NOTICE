@@ -275,6 +275,20 @@ Changes made in this fork (2026-12-25):
     applies the pack choices to each ready data folder. All packs ON/OFF still
     set all 21 switches. No new permissions, no network calls, no change to
     pack contents, Inject client or settings.
+  * Touch button scale, Quick Buy and Watermark (Android 1.5.9): the Options
+    editor has a new "Touch Button Scale" control (50% to 500%) that writes
+    all touch button scale keys (gfx_touchButton1..7Scale, gfx_moveStickScale,
+    gfx_altStickScale, gfx_touchDpadScale, gfx_classicButton1..5Scale) into
+    options.txt, above the 200% limit of Minecraft's Customize Controls menu;
+    Minecraft may still clamp or reset those values. Quick Launch has a new
+    "Quick Buy: Beware the Warden!" item that opens the Marketplace page for
+    the map "Beware the Warden!" by Lifeboat (offer ed3111d7-bde1-4e84-a97e-
+    8badeb1b0623) with a minecraft://?showStoreOffer= deep link; the purchase
+    is still made in Minecraft. The mod menu has a new inbuilt Watermark HUD
+    module that shows custom text (default "PerfLauncher") in the top left
+    corner, with the same size, opacity, lock, Show Everywhere and HUD Editor
+    drag controls as FPS Display. No new permissions, no network calls, no
+    change to packs, Inject client or the PC app (1.15.5).
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
