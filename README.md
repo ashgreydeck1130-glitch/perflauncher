@@ -9,8 +9,8 @@ login, no game files changed.
 
 | File | What it is | Size | SHA-256 |
 | --- | --- | --- | --- |
-| [PerfLauncher-1.5.9-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.9-arm64.apk) | Android app 1.5.9 (versionCode 62648487), arm64-v8a, signed release APK, 21 packs, Touch Button Scale over 200% in Options editor, Quick Buy: Beware the Warden!, Watermark HUD module, Max performance quick set, Accept sound loops and stops on Launch, Inject client fix, Licence Agreement on every start | 23,218,402 bytes | `f338a50df6ddcc2dc559ca3fdcaaf13733bb5fb6ce209151266ad2f4eef49f9b` |
-| [PerfLauncherPC-1.15.5-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.5-win-x64.exe) | Windows PC companion app 1.15.5, .NET 8 single-file host, 21 packs, Max performance quick set, Accept sound loops and stops on Launch game, Inject client into the open game, setup console and Licence Agreement on every start | 1,203,788 bytes | `a5d9e93502dfc050abe30f6204001991e12d8154d531da5a59caaaa1f97397a1` |
+| [PerfLauncher-1.5.10-arm64.apk](../../releases/download/v1.3.0/PerfLauncher-1.5.10-arm64.apk) | Android app 1.5.10 (versionCode 62651611), arm64-v8a, signed release APK, 21 packs, Quick Buy: BED WARS, Touch Button Scale over 200% in Options editor, Watermark HUD module, Max performance quick set, Accept sound loops and stops on Launch, Inject client fix, Licence Agreement on every start | 23,218,458 bytes | `75c9c3e8bc11b2cfe6daa9b47804a3810eda8cb706f67fa36efc3c771789bfa7` |
+| [PerfLauncherPC-1.15.6-win-x64.exe](../../releases/download/v1.3.0/PerfLauncherPC-1.15.6-win-x64.exe) | Windows PC companion app 1.15.6, .NET 8 single-file host, 21 packs, Max performance quick set, Accept sound loops and stops on Launch game, Inject client into the open game (64-bit address fix), setup console and Licence Agreement on every start | 1,206,860 bytes | `462701ed4060266e5ca34a6c80e713a9474ef21915eb4331ca74c2149ce86148` |
 
 All 21 packs are bundled inside both apps: 6 core packs start ON, 12 extra
 performance packs start OFF and 3 custom look packs start OFF. Cosmetics are
@@ -18,9 +18,10 @@ removed: no wings pack and no profile badge. This repository stores only
 README, NOTICE, LICENSE and the release downloads; no Minecraft files and no
 third-party APKs are here. No song is inside the apps.
 
-## Touch button scale, Quick Buy and Watermark (Android 1.5.9)
+## Touch button scale, Quick Buy and Watermark (Android 1.5.10)
 
-These three items are in the Android app only. Windows PC stays at 1.15.5.
+These three items are in the Android app only. Windows PC 1.15.6 has the bug
+fixes listed below.
 
 - **Touch button scale above 200%:** open the Options editor (Content page,
   **Edit Options**) and tap **Touch Button Scale**. Pick 50% to 500% and tap
@@ -29,9 +30,9 @@ These three items are in the Android app only. Windows PC stays at 1.15.5.
   to `options.txt`. Minecraft's own Customize Controls slider stops at 200%.
   Values above 200% are written straight to `options.txt`; Minecraft may
   still limit or reset them. Close Minecraft before applying.
-- **Quick Buy: Beware the Warden!:** new item in Quick Launch. It opens the
-  Marketplace page for **Beware the Warden!** by Lifeboat (830 Minecoins)
-  with `minecraft://?showStoreOffer=ed3111d7-bde1-4e84-a97e-8badeb1b0623`.
+- **Quick Buy: BED WARS:** new item in Quick Launch. It opens the
+  Marketplace page for **BED WARS** by Pickaxe Studios (310 Minecoins)
+  with `minecraft://?showStoreOffer=fe6c6125-3c9a-4ef9-837e-b807a5e1ab0a`.
   You confirm the purchase in Minecraft.
 - **Watermark (in-game HUD):** new inbuilt module in the mod menu. It shows
   custom text (default `PerfLauncher`) in the top left corner of the game
@@ -43,6 +44,37 @@ Limits: the touch button scale values above 200%, the store link and the
 watermark overlay were checked as files only and were not tried in
 Minecraft. If Minecraft clamps the button scale values on load, the buttons
 stay at the game's limit.
+
+## Bug review fixes (Android 1.5.10, Windows PC 1.15.6)
+
+Android 1.5.10:
+- Quick Buy changed from Beware the Warden! to **BED WARS** by Pickaxe
+  Studios.
+- **Touch Button Scale -> Apply** now saves only the scale keys on top of the
+  last saved options. Other unsaved edits in the Options editor stay unsaved.
+- The HUD Editor clears its selection when the selected FPS, CPS or Watermark
+  overlay is turned off.
+- Auto Backup is off. Backup and device-transfer rules exclude `files/xal`
+  (saved Xbox account tokens).
+
+Windows PC 1.15.6:
+- **Inject client:** the base address of the loaded helper is now read from
+  the game process. Before, the 64-bit module handle was cut to 32 bits
+  through a thread exit code, so the start call could use a wrong address.
+  LoadLibraryW is no longer guessed from the local process when the game
+  modules cannot be read. After a 15 s timeout the remote path memory is not
+  freed while the thread may still read it.
+- **Helper file:** `PerfClient.dll` is reported ready only when the file on
+  disk matches the bundled helper byte for byte. A failed write is retried
+  once, and the log says when the helper is not ready.
+- **Pack switch:** after a partial update (some data folders changed, some
+  failed) the switch stays at your choice. `_suppressPackEvents` is reset in
+  `finally` blocks.
+- `global_resource_packs.json` is written as UTF-8 without BOM.
+- The Switcher rejects a pack entry larger than 16 MiB (zip bomb guard).
+
+These fixes were built and checked as files only and were not run on
+Windows, Android or in Minecraft.
 
 ## Max performance (1.5.8 / 1.15.5)
 
@@ -139,7 +171,7 @@ files are applied to every ready data folder at once. **All packs ON** and
 
 **Android**
 
-1. Download and install `PerfLauncher-1.5.9-arm64.apk` (update over older
+1. Download and install `PerfLauncher-1.5.10-arm64.apk` (update over older
    versions; your settings stay).
 2. Open PerfLauncher once, then close it. Copy your own `accept.mp3` into
    `Android/data/org.levimc.launcher/files/` if you want your own sound.
@@ -150,7 +182,7 @@ files are applied to every ready data folder at once. **All packs ON** and
 
 **Windows PC**
 
-1. Download `PerfLauncherPC-1.15.5-win-x64.exe` and run it. It needs the
+1. Download `PerfLauncherPC-1.15.6-win-x64.exe` and run it. It needs the
    .NET 8 Desktop Runtime x64 (free from Microsoft).
 2. Put your own `accept.mp3` next to the EXE if you want your own sound
    (optional; without it the embedded original jingle plays).
@@ -168,9 +200,10 @@ files are applied to every ready data folder at once. **All packs ON** and
   buttons, the game notification, the help dialog, the Licence Agreement
   screens and the PC main launcher fixes were checked as files only (version,
   signature, zipalign, pack contents, strings, SHA-256) and were not run or
-  viewed on a device. The Android 1.5.9 touch button scale values above 200%,
-  the Beware the Warden! store link and the Watermark HUD module were also
-  checked as files only and were not tried in the app or in Minecraft.
+  viewed on a device. The Android 1.5.10 touch button scale values above
+  200%, the BED WARS store link, the backup rules and the Watermark HUD
+  module were also checked as files only and were not tried in the app or in
+  Minecraft.
 - No FPS gain is claimed or measured. FPS and memory depend on your device,
   world and settings.
 - The apps contain no copyrighted song. The PC app has an original jingle made

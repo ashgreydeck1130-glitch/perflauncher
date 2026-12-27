@@ -289,6 +289,21 @@ Changes made in this fork (2026-12-25):
     corner, with the same size, opacity, lock, Show Everywhere and HUD Editor
     drag controls as FPS Display. No new permissions, no network calls, no
     change to packs, Inject client or the PC app (1.15.5).
+  * Quick Buy fix and bug review (Android 1.5.10, Windows PC 1.15.6): Android
+    Quick Buy now opens the Marketplace page for "BED WARS" by Pickaxe Studios
+    (offer fe6c6125-3c9a-4ef9-837e-b807a5e1ab0a, 310 Minecoins) instead of
+    "Beware the Warden!". Touch Button Scale Apply now saves only the scale
+    keys on top of the last saved options.txt values, so other unsaved edits
+    stay unsaved. The HUD Editor clears a display selection when that overlay
+    is turned off. Android Auto Backup is off and data extraction rules
+    exclude files/xal (saved Xbox account tokens) from backup and device
+    transfer. Windows PC 1.15.6 fixes Inject client to read the 64-bit loaded
+    helper base from the game process instead of a 32-bit thread exit code,
+    uses PerfClient.dll only when the file on disk matches the bundled helper,
+    keeps a pack switch at the player's choice after a partial update, resets
+    _suppressPackEvents in finally blocks, writes global_resource_packs.json
+    as UTF-8 without BOM, and rejects Switcher zip entries over 16 MiB. No new
+    permissions, no network calls, no change to the 21 packs or the licence.
   * Windows PC companion app (C# WinForms, versions 1.2.0 to 1.8.1): local
     setup console, Licence Agreement window, six performance pack switches,
     quick-set buttons, Java-to-Bedrock pack Switcher and a launch check for
